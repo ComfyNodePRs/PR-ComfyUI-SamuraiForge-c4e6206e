@@ -15,14 +15,14 @@
     "_meta": {
       "title": "Model",
       "cnr_id": "ComfyUI-PromptForge",
-      "ver": "23ec3d8509aec75e3e272bf0cc6e07f432168f10"
+      "ver": "43cd6a3011c126f4af80f6547d02cf46706c8a1f"
     }
   },
   "2": {
     "inputs": {
       "loras": "{\"filter\":\"all\",\"items\":[]}",
       "layer_controls": "auto",
-      "seed": 2014145840,
+      "seed": 2497453662,
       "skip_mismatched": true,
       "balance": false,
       "balance_floor": 0,
@@ -43,7 +43,7 @@
     "_meta": {
       "title": "Loras",
       "cnr_id": "ComfyUI-PromptForge",
-      "ver": "23ec3d8509aec75e3e272bf0cc6e07f432168f10"
+      "ver": "43cd6a3011c126f4af80f6547d02cf46706c8a1f"
     }
   },
   "3": {
@@ -64,12 +64,12 @@
     "_meta": {
       "title": "Preview",
       "cnr_id": "ComfyUI-PromptForge",
-      "ver": "23ec3d8509aec75e3e272bf0cc6e07f432168f10"
+      "ver": "43cd6a3011c126f4af80f6547d02cf46706c8a1f"
     }
   },
   "4": {
     "inputs": {
-      "seed": 6881058277938760000,
+      "seed": 16884904695209632000,
       "parts_json": "[{\"text\":\"\",\"seconds\":5},{\"text\":\"\",\"seconds\":5}]",
       "story": "",
       "settings": "{\"references\": {\"mode\": \"t2v\"}, \"continuity\": {\"mode\": \"continue\", \"anchor_color\": true}}",
@@ -85,7 +85,7 @@
     "_meta": {
       "title": "Director",
       "cnr_id": "ComfyUI-PromptForge",
-      "ver": "23ec3d8509aec75e3e272bf0cc6e07f432168f10"
+      "ver": "43cd6a3011c126f4af80f6547d02cf46706c8a1f"
     }
   },
   "5": {
@@ -106,7 +106,7 @@
     "_meta": {
       "title": "First Pass Preview",
       "cnr_id": "ComfyUI-PromptForge",
-      "ver": "23ec3d8509aec75e3e272bf0cc6e07f432168f10"
+      "ver": "43cd6a3011c126f4af80f6547d02cf46706c8a1f"
     }
   },
   "6": {
@@ -127,7 +127,7 @@
     "_meta": {
       "title": "Optional Rife",
       "cnr_id": "ComfyUI-PromptForge",
-      "ver": "23ec3d8509aec75e3e272bf0cc6e07f432168f10"
+      "ver": "43cd6a3011c126f4af80f6547d02cf46706c8a1f"
     }
   },
   "7": {
@@ -150,7 +150,7 @@
     "_meta": {
       "title": "Optional Cleanup",
       "cnr_id": "ComfyUI-PromptForge",
-      "ver": "23ec3d8509aec75e3e272bf0cc6e07f432168f10"
+      "ver": "43cd6a3011c126f4af80f6547d02cf46706c8a1f"
     }
   },
   "8": {
@@ -186,7 +186,7 @@
     "_meta": {
       "title": "Save Video",
       "cnr_id": "ComfyUI-PromptForge",
-      "ver": "23ec3d8509aec75e3e272bf0cc6e07f432168f10"
+      "ver": "43cd6a3011c126f4af80f6547d02cf46706c8a1f"
     }
   },
   "9": {
@@ -203,7 +203,7 @@
     "_meta": {
       "title": "Presets",
       "cnr_id": "ComfyUI-PromptForge",
-      "ver": "23ec3d8509aec75e3e272bf0cc6e07f432168f10"
+      "ver": "43cd6a3011c126f4af80f6547d02cf46706c8a1f"
     }
   },
   "10": {
@@ -217,12 +217,12 @@
     "_meta": {
       "title": "Run Inspect",
       "cnr_id": "ComfyUI-PromptForge",
-      "ver": "23ec3d8509aec75e3e272bf0cc6e07f432168f10"
+      "ver": "43cd6a3011c126f4af80f6547d02cf46706c8a1f"
     }
   },
   "13": {
     "inputs": {
-      "seed": 10319404392023341000,
+      "seed": 11707959184258122000,
       "steps": 8,
       "cfg": 1,
       "sampler_name": "euler",
@@ -243,7 +243,7 @@
     "_meta": {
       "title": "Sampling",
       "cnr_id": "ComfyUI-PromptForge",
-      "ver": "23ec3d8509aec75e3e272bf0cc6e07f432168f10"
+      "ver": "43cd6a3011c126f4af80f6547d02cf46706c8a1f"
     }
   },
   "14": {
@@ -262,7 +262,7 @@
     "_meta": {
       "title": "Second pass",
       "cnr_id": "ComfyUI-PromptForge",
-      "ver": "23ec3d8509aec75e3e272bf0cc6e07f432168f10"
+      "ver": "43cd6a3011c126f4af80f6547d02cf46706c8a1f"
     }
   },
   "15": {
@@ -284,7 +284,7 @@
     "_meta": {
       "title": "Performance",
       "cnr_id": "ComfyUI-PromptForge",
-      "ver": "23ec3d8509aec75e3e272bf0cc6e07f432168f10"
+      "ver": "43cd6a3011c126f4af80f6547d02cf46706c8a1f"
     }
   },
   "16": {
@@ -307,7 +307,7 @@
     "_meta": {
       "title": "Speed up",
       "cnr_id": "ComfyUI-PromptForge",
-      "ver": "23ec3d8509aec75e3e272bf0cc6e07f432168f10"
+      "ver": "43cd6a3011c126f4af80f6547d02cf46706c8a1f"
     }
   }
 }

@@ -76,8 +76,8 @@
         "default",
         "(same as first)",
         true,
-        "fit base reference",
-        "in-place"
+        "custom size",
+        "two people"
       ],
       "color": "#2b5278",
       "bgcolor": "#1d3347",
@@ -91,8 +91,8 @@
         "clip_device": "default",
         "second_model": "(same as first)",
         "edit_model": true,
-        "edit_frame": "fit base reference",
-        "edit_mode": "in-place"
+        "edit_frame": "custom size",
+        "edit_mode": "two people"
       }
     },
     {
@@ -260,8 +260,8 @@
         "megapixels",
         "krea square 1024x1024",
         "4:3",
-        1.5,
-        "portrait",
+        1,
+        "landscape",
         1024,
         1024,
         1,
@@ -276,8 +276,8 @@
         "sizing": "megapixels",
         "preset": "krea square 1024x1024",
         "aspect": "4:3",
-        "megapixels": 1.5,
-        "orientation": "portrait",
+        "megapixels": 1,
+        "orientation": "landscape",
         "width": 1024,
         "height": 1024,
         "batch_size": 1,
@@ -351,30 +351,30 @@
         }
       },
       "widgets_values": [
-        768,
+        1536,
         false,
         "fit",
         "auto",
         "aligned",
         "aligned",
+        2,
+        2,
         1,
-        1,
-        1.0,
-        1.0
+        1
       ],
       "color": "#8a3b3b",
       "bgcolor": "#4a2222",
       "widgets_values_named": {
-        "grounding_px": 768,
+        "grounding_px": 1536,
         "crop_to_mask": false,
         "fit_mode": "fit",
         "edit_lora": "auto",
         "position_a": "aligned",
         "position_b": "aligned",
-        "ref_boost_a": 1,
-        "ref_boost_b": 1,
-        "mask_boost_a": 1.0,
-        "mask_boost_b": 1.0
+        "ref_boost_a": 2,
+        "ref_boost_b": 2,
+        "mask_boost_a": 1,
+        "mask_boost_b": 1
       }
     },
     {
@@ -440,8 +440,8 @@
         }
       },
       "widgets_values": [
-        "raw",
-        "change her jacket to a red leather jacket",
+        "idea",
+        "",
         "",
         "",
         "",
@@ -457,14 +457,14 @@
         "",
         "",
         "none",
-        "in-place",
-        "fit base reference"
+        "two people",
+        "custom size"
       ],
       "color": "#2a6b5f",
       "bgcolor": "#1b403a",
       "widgets_values_named": {
-        "source": "raw",
-        "text": "change her jacket to a red leather jacket",
+        "source": "idea",
+        "text": "",
         "negative": "",
         "subject_1": "",
         "subject_2": "",
@@ -480,8 +480,8 @@
         "text_in": "",
         "idea_advanced": "",
         "style": "none",
-        "edit_mode": "in-place",
-        "edit_frame": "fit base reference"
+        "edit_mode": "two people",
+        "edit_frame": "custom size"
       }
     },
     {
@@ -563,13 +563,13 @@
         "fixed",
         4096,
         "",
-        0.55,
+        0.7,
         0.9,
-        40,
+        30,
         1.05,
-        0.4,
-        false,
-        "strict",
+        0.5,
+        true,
+        true,
         "1",
         "",
         0.04,
@@ -582,16 +582,16 @@
         0,
         "",
         "",
-        "local",
+        false,
         "",
         "",
         "auto",
         "auto",
         "",
-        "node",
+        "provider",
         "",
-        "on",
-        "off"
+        true,
+        false
       ],
       "color": "#4a7a35",
       "bgcolor": "#2c4421",
@@ -600,12 +600,12 @@
         "seed": 1,
         "max_tokens": 4096,
         "style_prefix": "",
-        "temperature": 0.55,
+        "temperature": 0.7,
         "top_p": 0.9,
-        "top_k": 40,
+        "top_k": 30,
         "repetition_penalty": 1.05,
-        "presence_penalty": 0.4,
-        "thinking": false,
+        "presence_penalty": 0.5,
+        "thinking": true,
         "checks": true,
         "retries": "1",
         "text": "",
@@ -625,7 +625,7 @@
         "api_type": "auto",
         "api_model": "auto",
         "api_model_custom": "",
-        "api_sampling": "node",
+        "api_sampling": "provider",
         "api_profile": "",
         "api_fallback": true,
         "auto_loras": false
@@ -855,15 +855,15 @@
       "widgets_values": [
         0,
         "fixed",
-        10,
-        1.0,
-        "euler",
+        8,
+        1,
+        "lcm",
         "simple",
-        1.0,
+        1,
         0.25,
         4,
         false,
-        4.0,
+        4,
         2.5,
         0.25,
         false,
@@ -871,26 +871,26 @@
         true,
         "same as first pass",
         "same as first pass",
-        0.0,
-        "+1",
+        1,
+        "random",
         0,
-        "re-noise",
-        50.0,
+        "two stage",
+        50,
         true
       ],
       "color": "#8a6d2f",
       "bgcolor": "#4a3b1b",
       "widgets_values_named": {
         "seed": 0,
-        "steps": 10,
-        "cfg": 1.0,
-        "sampler_name": "euler",
+        "steps": 8,
+        "cfg": 1,
+        "sampler_name": "lcm",
         "scheduler": "simple",
-        "denoise": 1.0,
+        "denoise": 1,
         "refine_denoise": 0.25,
         "refine_steps": 4,
         "use_nag": false,
-        "nag_phi": 4.0,
+        "nag_phi": 4,
         "nag_tau": 2.5,
         "nag_alpha": 0.25,
         "easycache": false,
@@ -898,11 +898,11 @@
         "second_stage": true,
         "refine_sampler": "same as first pass",
         "refine_scheduler": "same as first pass",
-        "refine_cfg": 0.0,
-        "refine_seed_mode": "+1",
+        "refine_cfg": 1,
+        "refine_seed_mode": "random",
         "refine_seed": 0,
-        "refine_mode": "re-noise",
-        "stage2_start": 50.0,
+        "refine_mode": "two stage",
+        "stage2_start": 50,
         "refine_noise_correct": true
       }
     },
@@ -1033,20 +1033,20 @@
         }
       },
       "widgets_values": [
-        "SesquiLSR Wan 2.1",
+        "auto",
         1.41,
         "percent simplified",
-        200.0,
-        2.0
+        200,
+        2
       ],
       "color": "#7a3b8a",
       "bgcolor": "#3d2248",
       "widgets_values_named": {
-        "method": "SesquiLSR Wan 2.1",
+        "method": "auto",
         "scale": 1.41,
         "mode": "percent simplified",
-        "percent": 200.0,
-        "megapixels": 2.0
+        "percent": 200,
+        "megapixels": 2
       }
     },
     {
@@ -1101,12 +1101,12 @@
         "samuraiforge_v2_widget_values": {}
       },
       "widgets_values": [
-        1.0
+        1
       ],
       "color": "#7a3b8a",
       "bgcolor": "#3d2248",
       "widgets_values_named": {
-        "output_scale": 1.0
+        "output_scale": 1
       }
     },
     {
@@ -1169,13 +1169,13 @@
         }
       },
       "widgets_values": [
-        "Samurai Forge/krea_edit",
+        "SamuraiForge/krea_edit",
         true
       ],
       "color": "#3b7a8a",
       "bgcolor": "#223d48",
       "widgets_values_named": {
-        "filename_prefix": "Samurai Forge/krea_edit",
+        "filename_prefix": "SamuraiForge/krea_edit",
         "save": true
       }
     },
@@ -1503,26 +1503,27 @@
         "Node name for S&R": "SAMURAI_V2_IMAGE_REFERENCES"
       },
       "widgets_values": [
-        "[{\"kind\": \"image\", \"file\": \"<INPUT_REFERENCE_1.png>\", \"name\": \"\", \"description\": \"\", \"enabled\": true, \"focus\": \"\", \"focus_crop\": true, \"focus_background\": \"keep\", \"focus_padding\": 0.15, \"focus_threshold\": 0.5, \"focus_grow\": 0, \"focus_feather\": 2, \"slot\": \"a\"}]",
-        "no mask",
+        "[]",
+        "mask only",
         0.15,
-        0,
-        0,
-        false,
-        false,
+        8,
+        4,
+        true,
+        true,
         0.5,
         "auto"
       ],
       "widgets_values_named": {
-        "items": "[{\"kind\": \"image\", \"file\": \"<INPUT_REFERENCE_1.png>\", \"name\": \"\", \"description\": \"\", \"enabled\": true, \"focus\": \"\", \"focus_crop\": true, \"focus_background\": \"keep\", \"focus_padding\": 0.15, \"focus_threshold\": 0.5, \"focus_grow\": 0, \"focus_feather\": 2, \"slot\": \"a\"}]",
-        "mask_mode": "no mask",
+        "items": "[]",
+        "mask_mode": "mask only",
         "crop_padding": 0.15,
-        "mask_grow": 0,
-        "mask_feather": 0,
-        "fill_holes": false,
-        "clear_disconnected": false,
+        "mask_grow": 8,
+        "mask_feather": 4,
+        "fill_holes": true,
+        "clear_disconnected": true,
         "min_island": 0.5,
-        "sam3_checkpoint": "auto"
+        "sam3_checkpoint": "auto",
+        "extra_images": ""
       }
     },
     {

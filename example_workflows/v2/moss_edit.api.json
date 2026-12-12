@@ -24,7 +24,7 @@
     "inputs": {
       "loras": "{\"filter\":\"all\",\"items\":[{\"name\":\"MOSS Image/tool/moss_image_edit_lora_rank_64_bf16.safetensors\",\"enabled\":true,\"model_strength\":1,\"clip_strength\":null,\"part\":\"all\",\"layers\":\"all\",\"rank\":0,\"random\":false,\"min\":0.6,\"max\":1}]}",
       "layer_controls": "auto",
-      "seed": 3507349771,
+      "seed": 437602051,
       "skip_mismatched": true,
       "balance": false,
       "balance_floor": 0,
@@ -97,7 +97,7 @@
   "11": {
     "inputs": {
       "writer_preset": "auto",
-      "seed": 2405796949,
+      "seed": 3669861255,
       "max_tokens": 4096,
       "style_prefix": "",
       "temperature": 0.6,
@@ -182,7 +182,7 @@
   },
   "14": {
     "inputs": {
-      "seed": 6384358288878379000,
+      "seed": 4829913317376608000,
       "steps": 25,
       "cfg": 2.5,
       "sampler_name": "er_sde",
@@ -320,7 +320,7 @@
     "_meta": {
       "title": "Samurai Forge V2 \u00b7 Image \u00b7 Image References",
       "cnr_id": "ComfyUI-PromptForge",
-      "ver": "23ec3d8509aec75e3e272bf0cc6e07f432168f10"
+      "ver": "43cd6a3011c126f4af80f6547d02cf46706c8a1f"
     }
   },
   "29": {
@@ -337,7 +337,7 @@
     "_meta": {
       "title": "Samurai Forge V2 \u00b7 Prompts \u00b7 Writer Reference",
       "cnr_id": "ComfyUI-PromptForge",
-      "ver": "23ec3d8509aec75e3e272bf0cc6e07f432168f10"
+      "ver": "43cd6a3011c126f4af80f6547d02cf46706c8a1f"
     }
   }
 }

@@ -82,8 +82,8 @@
         "default",
         "(same as first)",
         true,
-        "fit base reference",
-        "in-place"
+        "custom size",
+        "two people"
       ],
       "widgets_values_named": {
         "family": "krea2",
@@ -95,8 +95,8 @@
         "clip_device": "default",
         "second_model": "(same as first)",
         "edit_model": true,
-        "edit_frame": "fit base reference",
-        "edit_mode": "in-place"
+        "edit_frame": "custom size",
+        "edit_mode": "two people"
       },
       "color": "#2b5278",
       "bgcolor": "#1d3347"
@@ -275,7 +275,7 @@
         "krea square 1024x1024",
         "4:3",
         1,
-        "portrait",
+        "landscape",
         1024,
         1024,
         1,
@@ -289,7 +289,7 @@
         "preset": "krea square 1024x1024",
         "aspect": "4:3",
         "megapixels": 1,
-        "orientation": "portrait",
+        "orientation": "landscape",
         "width": 1024,
         "height": 1024,
         "batch_size": 1,
@@ -368,28 +368,28 @@
         }
       },
       "widgets_values": [
-        768,
+        1536,
         false,
         "fit",
         "auto",
         "aligned",
         "aligned",
+        2,
+        2,
         1,
-        1,
-        1.0,
-        1.0
+        1
       ],
       "widgets_values_named": {
-        "grounding_px": 768,
+        "grounding_px": 1536,
         "crop_to_mask": false,
         "fit_mode": "fit",
         "edit_lora": "auto",
         "position_a": "aligned",
         "position_b": "aligned",
-        "ref_boost_a": 1,
-        "ref_boost_b": 1,
-        "mask_boost_a": 1.0,
-        "mask_boost_b": 1.0
+        "ref_boost_a": 2,
+        "ref_boost_b": 2,
+        "mask_boost_a": 1,
+        "mask_boost_b": 1
       },
       "color": "#8a3b3b",
       "bgcolor": "#4a2222"
@@ -479,8 +479,8 @@
         "",
         "",
         "none",
-        "in-place",
-        "fit base reference"
+        "two people",
+        "custom size"
       ],
       "widgets_values_named": {
         "source": "idea",
@@ -500,8 +500,8 @@
         "text_in": "",
         "idea_advanced": "",
         "style": "none",
-        "edit_mode": "in-place",
-        "edit_frame": "fit base reference"
+        "edit_mode": "two people",
+        "edit_frame": "custom size"
       },
       "color": "#2a6b5f",
       "bgcolor": "#1b403a"
@@ -588,13 +588,13 @@
         "fixed",
         4096,
         "",
-        0.55,
+        0.7,
         0.9,
-        40,
+        30,
         1.05,
-        0.4,
-        false,
-        "strict",
+        0.5,
+        true,
+        true,
         "1",
         "",
         0.04,
@@ -607,28 +607,28 @@
         0,
         "",
         "",
-        "local",
+        false,
         "",
         "",
         "auto",
         "auto",
         "",
-        "node",
+        "provider",
         "",
-        "on",
-        "off"
+        true,
+        false
       ],
       "widgets_values_named": {
         "writer_preset": "auto",
         "seed": 1,
         "max_tokens": 4096,
         "style_prefix": "",
-        "temperature": 0.55,
+        "temperature": 0.7,
         "top_p": 0.9,
-        "top_k": 40,
+        "top_k": 30,
         "repetition_penalty": 1.05,
-        "presence_penalty": 0.4,
-        "thinking": false,
+        "presence_penalty": 0.5,
+        "thinking": true,
         "checks": true,
         "retries": "1",
         "text": "",
@@ -648,7 +648,7 @@
         "api_type": "auto",
         "api_model": "auto",
         "api_model_custom": "",
-        "api_sampling": "node",
+        "api_sampling": "provider",
         "api_profile": "",
         "api_fallback": true,
         "auto_loras": false
@@ -891,7 +891,7 @@
         "fixed",
         8,
         1,
-        "euler",
+        "lcm",
         "simple",
         1,
         0.25,
@@ -905,8 +905,8 @@
         true,
         "same as first pass",
         "same as first pass",
-        0,
-        "+1",
+        1,
+        "random",
         0,
         "two stage",
         50,
@@ -916,7 +916,7 @@
         "seed": 0,
         "steps": 8,
         "cfg": 1,
-        "sampler_name": "euler",
+        "sampler_name": "lcm",
         "scheduler": "simple",
         "denoise": 1,
         "refine_denoise": 0.25,
@@ -930,8 +930,8 @@
         "second_stage": true,
         "refine_sampler": "same as first pass",
         "refine_scheduler": "same as first pass",
-        "refine_cfg": 0,
-        "refine_seed_mode": "+1",
+        "refine_cfg": 1,
+        "refine_seed_mode": "random",
         "refine_seed": 0,
         "refine_mode": "two stage",
         "stage2_start": 50,
@@ -1073,14 +1073,14 @@
         }
       },
       "widgets_values": [
-        "SesquiLSR Wan 2.1",
+        "auto",
         1.41,
         "percent simplified",
         200,
         2
       ],
       "widgets_values_named": {
-        "method": "SesquiLSR Wan 2.1",
+        "method": "auto",
         "scale": 1.41,
         "mode": "percent simplified",
         "percent": 200,
@@ -1215,11 +1215,11 @@
         }
       },
       "widgets_values": [
-        "Samurai Forge/krea_edit",
+        "SamuraiForge/krea_edit",
         true
       ],
       "widgets_values_named": {
-        "filename_prefix": "Samurai Forge/krea_edit",
+        "filename_prefix": "SamuraiForge/krea_edit",
         "save": true
       },
       "color": "#3b7a8a",
@@ -1567,26 +1567,27 @@
         "Node name for S&R": "SAMURAI_V2_IMAGE_REFERENCES"
       },
       "widgets_values": [
-        "[{\"kind\": \"image\", \"file\": \"<INPUT_REFERENCE_1.png>\", \"name\": \"\", \"description\": \"\", \"enabled\": true, \"focus\": \"\", \"focus_crop\": true, \"focus_background\": \"keep\", \"focus_padding\": 0.15, \"focus_threshold\": 0.5, \"focus_grow\": 0, \"focus_feather\": 2, \"slot\": \"a\"}]",
-        "no mask",
+        "[]",
+        "mask only",
         0.15,
-        0,
-        0,
-        false,
-        false,
+        8,
+        4,
+        true,
+        true,
         0.5,
         "auto"
       ],
       "widgets_values_named": {
-        "items": "[{\"kind\": \"image\", \"file\": \"<INPUT_REFERENCE_1.png>\", \"name\": \"\", \"description\": \"\", \"enabled\": true, \"focus\": \"\", \"focus_crop\": true, \"focus_background\": \"keep\", \"focus_padding\": 0.15, \"focus_threshold\": 0.5, \"focus_grow\": 0, \"focus_feather\": 2, \"slot\": \"a\"}]",
-        "mask_mode": "no mask",
+        "items": "[]",
+        "mask_mode": "mask only",
         "crop_padding": 0.15,
-        "mask_grow": 0,
-        "mask_feather": 0,
-        "fill_holes": false,
-        "clear_disconnected": false,
+        "mask_grow": 8,
+        "mask_feather": 4,
+        "fill_holes": true,
+        "clear_disconnected": true,
         "min_island": 0.5,
-        "sam3_checkpoint": "auto"
+        "sam3_checkpoint": "auto",
+        "extra_images": ""
       }
     },
     {
