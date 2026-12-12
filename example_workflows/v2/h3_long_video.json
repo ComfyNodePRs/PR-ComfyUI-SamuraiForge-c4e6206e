@@ -27,21 +27,19 @@
         {
           "name": "pipe",
           "type": "SAMURAI_V2_PIPE",
-          "links": []
+          "links": [
+            12
+          ]
         },
         {
           "name": "model",
           "type": "MODEL",
-          "links": [
-            2
-          ]
+          "links": []
         },
         {
           "name": "clip",
           "type": "CLIP",
-          "links": [
-            3
-          ]
+          "links": []
         },
         {
           "name": "vae",
@@ -116,7 +114,7 @@
         {
           "name": "pipe",
           "type": "SAMURAI_V2_PIPE",
-          "link": 22
+          "link": 12
         },
         {
           "name": "model",
@@ -133,9 +131,7 @@
         {
           "name": "SAMURAI_V2_PIPE",
           "type": "SAMURAI_V2_PIPE",
-          "links": [
-            23
-          ]
+          "links": []
         },
         {
           "name": "model",
@@ -209,7 +205,7 @@
         {
           "name": "pipe",
           "type": "SAMURAI_V2_PIPE",
-          "link": null
+          "link": 13
         },
         {
           "name": "model",
@@ -226,9 +222,7 @@
         {
           "name": "SAMURAI_V2_PIPE",
           "type": "SAMURAI_V2_PIPE",
-          "links": [
-            21
-          ]
+          "links": []
         }
       ],
       "title": "Preview",
@@ -283,7 +277,7 @@
         {
           "name": "pipe",
           "type": "SAMURAI_V2_PIPE",
-          "link": 21
+          "link": 18
         },
         {
           "name": "writer_model",
@@ -331,7 +325,7 @@
           "name": "pipe",
           "type": "SAMURAI_V2_PIPE",
           "links": [
-            6
+            19
           ]
         },
         {
@@ -404,7 +398,7 @@
         {
           "name": "pipe",
           "type": "SAMURAI_V2_PIPE",
-          "link": 6
+          "link": 19
         },
         {
           "name": "prompt",
@@ -421,9 +415,7 @@
         {
           "name": "SAMURAI_V2_PIPE",
           "type": "SAMURAI_V2_PIPE",
-          "links": [
-            7
-          ]
+          "links": []
         }
       ],
       "title": "First Pass Preview",
@@ -479,23 +471,19 @@
         {
           "name": "pipe",
           "type": "SAMURAI_V2_PIPE",
-          "link": 7
+          "link": 20
         }
       ],
       "outputs": [
         {
           "name": "SAMURAI_V2_PIPE",
           "type": "SAMURAI_V2_PIPE",
-          "links": [
-            8
-          ]
+          "links": []
         },
         {
           "name": "frames",
           "type": "IMAGE",
-          "links": [
-            9
-          ]
+          "links": []
         },
         {
           "name": "fps",
@@ -556,7 +544,7 @@
         {
           "name": "pipe",
           "type": "SAMURAI_V2_PIPE",
-          "link": 8
+          "link": 21
         },
         {
           "name": "images",
@@ -568,16 +556,12 @@
         {
           "name": "SAMURAI_V2_PIPE",
           "type": "SAMURAI_V2_PIPE",
-          "links": [
-            10
-          ]
+          "links": []
         },
         {
           "name": "frames",
           "type": "IMAGE",
-          "links": [
-            11
-          ]
+          "links": []
         }
       ],
       "title": "Optional Cleanup",
@@ -627,7 +611,7 @@
         {
           "name": "pipe",
           "type": "SAMURAI_V2_PIPE",
-          "link": 10
+          "link": 22
         },
         {
           "name": "images",
@@ -654,7 +638,9 @@
         {
           "name": "pipe",
           "type": "SAMURAI_V2_PIPE",
-          "links": []
+          "links": [
+            23
+          ]
         },
         {
           "name": "video",
@@ -753,9 +739,7 @@
         {
           "name": "SAMURAI_V2_PIPE",
           "type": "SAMURAI_V2_PIPE",
-          "links": [
-            24
-          ]
+          "links": []
         }
       ],
       "title": "Presets",
@@ -862,88 +846,6 @@
       ]
     },
     {
-      "id": 12,
-      "type": "SAMURAI_V2_IMAGE_FORMAT",
-      "pos": [
-        470,
-        2980
-      ],
-      "size": [
-        420,
-        520
-      ],
-      "flags": {},
-      "order": 11,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "pipe",
-          "type": "SAMURAI_V2_PIPE",
-          "link": null
-        },
-        {
-          "name": "model",
-          "type": "MODEL",
-          "link": null
-        },
-        {
-          "name": "image",
-          "type": "IMAGE",
-          "link": null
-        },
-        {
-          "name": "mask",
-          "type": "MASK",
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "name": "pipe",
-          "type": "SAMURAI_V2_PIPE",
-          "links": [
-            22
-          ]
-        },
-        {
-          "name": "latent",
-          "type": "LATENT",
-          "links": []
-        }
-      ],
-      "title": "Video size",
-      "properties": {
-        "Node name for S&R": "SAMURAI_V2_IMAGE_FORMAT"
-      },
-      "widgets_values": [
-        "custom",
-        "krea square 1024x1024",
-        "custom",
-        1,
-        "landscape",
-        864,
-        1216,
-        1,
-        5,
-        0,
-        "fixed",
-        "32"
-      ],
-      "widgets_values_named": {
-        "sizing": "custom",
-        "preset": "krea square 1024x1024",
-        "aspect": "custom",
-        "megapixels": 1,
-        "orientation": "landscape",
-        "width": 864,
-        "height": 1216,
-        "batch_size": 1,
-        "seconds": 5,
-        "seed": 0,
-        "divisible_by": "32"
-      }
-    },
-    {
       "id": 13,
       "type": "SAMURAI_V2_H3_SAMPLING_SETTINGS",
       "pos": [
@@ -961,16 +863,14 @@
         {
           "name": "pipe",
           "type": "SAMURAI_V2_PIPE",
-          "link": null
+          "link": 16
         }
       ],
       "outputs": [
         {
           "name": "SAMURAI_V2_PIPE",
           "type": "SAMURAI_V2_PIPE",
-          "links": [
-            16
-          ]
+          "links": []
         }
       ],
       "title": "Sampling",
@@ -1025,16 +925,14 @@
         {
           "name": "pipe",
           "type": "SAMURAI_V2_PIPE",
-          "link": 16
+          "link": 17
         }
       ],
       "outputs": [
         {
           "name": "SAMURAI_V2_PIPE",
           "type": "SAMURAI_V2_PIPE",
-          "links": [
-            17
-          ]
+          "links": []
         }
       ],
       "title": "Second pass",
@@ -1074,7 +972,7 @@
         {
           "name": "pipe",
           "type": "SAMURAI_V2_PIPE",
-          "link": 17
+          "link": 14
         },
         {
           "name": "model",
@@ -1086,9 +984,7 @@
         {
           "name": "SAMURAI_V2_PIPE",
           "type": "SAMURAI_V2_PIPE",
-          "links": [
-            18
-          ]
+          "links": []
         },
         {
           "name": "model",
@@ -1139,7 +1035,7 @@
         {
           "name": "pipe",
           "type": "SAMURAI_V2_PIPE",
-          "link": 18
+          "link": 15
         },
         {
           "name": "model",
@@ -1205,44 +1101,12 @@
       "CLIP"
     ],
     [
-      6,
-      4,
-      0,
-      5,
-      0,
-      "SAMURAI_V2_PIPE"
-    ],
-    [
-      7,
-      5,
-      0,
-      6,
-      0,
-      "SAMURAI_V2_PIPE"
-    ],
-    [
-      8,
-      6,
-      0,
-      7,
-      0,
-      "SAMURAI_V2_PIPE"
-    ],
-    [
       9,
       6,
       1,
       7,
       1,
       "IMAGE"
-    ],
-    [
-      10,
-      7,
-      0,
-      8,
-      0,
-      "SAMURAI_V2_PIPE"
     ],
     [
       11,
@@ -1253,7 +1117,47 @@
       "IMAGE"
     ],
     [
+      12,
+      1,
+      0,
+      2,
+      0,
+      "SAMURAI_V2_PIPE"
+    ],
+    [
+      13,
+      2,
+      0,
+      3,
+      0,
+      "SAMURAI_V2_PIPE"
+    ],
+    [
+      14,
+      3,
+      0,
+      15,
+      0,
+      "SAMURAI_V2_PIPE"
+    ],
+    [
+      15,
+      15,
+      0,
       16,
+      0,
+      "SAMURAI_V2_PIPE"
+    ],
+    [
+      16,
+      16,
+      0,
+      13,
+      0,
+      "SAMURAI_V2_PIPE"
+    ],
+    [
+      17,
       13,
       0,
       14,
@@ -1261,40 +1165,48 @@
       "SAMURAI_V2_PIPE"
     ],
     [
-      17,
-      14,
-      0,
-      15,
-      0,
-      "SAMURAI_V2_PIPE"
-    ],
-    [
       18,
-      15,
-      0,
-      16,
-      0,
-      "SAMURAI_V2_PIPE"
-    ],
-    [
-      21,
-      3,
+      14,
       0,
       4,
       0,
       "SAMURAI_V2_PIPE"
     ],
     [
-      22,
-      12,
+      19,
+      4,
       0,
-      2,
+      5,
+      0,
+      "SAMURAI_V2_PIPE"
+    ],
+    [
+      20,
+      5,
+      0,
+      6,
+      0,
+      "SAMURAI_V2_PIPE"
+    ],
+    [
+      21,
+      6,
+      0,
+      7,
+      0,
+      "SAMURAI_V2_PIPE"
+    ],
+    [
+      22,
+      7,
+      0,
+      8,
       0,
       "SAMURAI_V2_PIPE"
     ],
     [
       23,
-      2,
+      8,
       0,
       9,
       0,

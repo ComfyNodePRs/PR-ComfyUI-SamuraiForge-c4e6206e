@@ -2,18 +2,17 @@
   "1": {
     "inputs": {
       "family": "krea2",
-      "model": "[unet] Krea 2 Turbo/realistic/krea2_photographic_turbo_fp8_scaled.safetensors",
-      "clip": "[gguf] Huihui-Qwen3-VL-4B-Instruct-abliterated/Huihui-Qwen3-VL-4B-Instruct-abliterated-Q8_0.gguf",
-      "vae": "qwen_image_vae.safetensors",
+      "model": "<SELECT_DIFFUSION_MODEL>",
+      "clip": "<SELECT_TEXT_ENCODER>",
+      "vae": "<SELECT_IMAGE_VAE>",
       "weight_dtype": "auto",
       "optimize_for": "balanced",
       "clip_device": "default",
       "second_model": "(same as first)",
       "edit_model": true,
       "edit_frame": "fit base reference",
-      "edit_lora": "auto",
       "edit_mode": "in-place",
-      "profile": "yours: default"
+      "profile": ""
     },
     "class_type": "SAMURAI_V2_IMAGE_MODEL",
     "_meta": {
@@ -25,7 +24,7 @@
     "inputs": {
       "loras": "{\"filter\":\"all\",\"items\":[{\"name\":\"Krea 2/tool/krea2_identity_edit_v2.safetensors\",\"enabled\":true,\"model_strength\":1,\"clip_strength\":null,\"part\":\"all\",\"layers\":\"all\",\"rank\":0,\"random\":false,\"min\":0.6,\"max\":1},{\"name\":\"Krea 2/tool/krea2_general_edit_v2.safetensors\",\"enabled\":true,\"model_strength\":1,\"clip_strength\":null,\"part\":\"all\",\"layers\":\"all\",\"rank\":0,\"random\":false,\"min\":0.6,\"max\":1}]}",
       "layer_controls": "auto",
-      "seed": 1638166654,
+      "seed": 1775390516,
       "skip_mismatched": true,
       "balance": false,
       "balance_floor": 0,
@@ -69,11 +68,13 @@
       "grounding_px": 768,
       "crop_to_mask": false,
       "fit_mode": "fit",
-      "position": "aligned",
+      "edit_lora": "auto",
       "position_a": "aligned",
-      "ref_boost": 1,
+      "position_b": "aligned",
       "ref_boost_a": 1,
-      "mask_boost": 1,
+      "ref_boost_b": 1,
+      "mask_boost_a": 1,
+      "mask_boost_b": 1,
       "pipe": [
         "14",
         0
@@ -112,7 +113,6 @@
       "idea_advanced": "",
       "style": "none",
       "edit_mode": "in-place",
-      "edit_lora": "auto",
       "edit_frame": "fit base reference",
       "pipe": [
         "26",
@@ -128,7 +128,7 @@
   "11": {
     "inputs": {
       "writer_preset": "auto",
-      "seed": 1551298269,
+      "seed": 2321800418,
       "max_tokens": 4096,
       "style_prefix": "",
       "temperature": 0.55,
@@ -159,10 +159,10 @@
       "api_profile": "",
       "api_fallback": true,
       "auto_loras": false,
-      "Connect and load models": null,
       "Save API profile": null,
       "Delete API profile": null,
       "API key from .env": null,
+      "Connect and load models": null,
       "Auto LoRAs\u2026": null,
       "saved writer preset": "Distill Heretic 3.8 \u00b7 daily (thinks)",
       "Save writer preset": null,
@@ -213,7 +213,7 @@
   },
   "14": {
     "inputs": {
-      "seed": 4230140283354747000,
+      "seed": 11138683360668922000,
       "steps": 8,
       "cfg": 1,
       "sampler_name": "euler",
@@ -382,7 +382,7 @@
     "_meta": {
       "title": "Samurai Forge V2 \u00b7 Image \u00b7 Image References",
       "cnr_id": "ComfyUI-PromptForge",
-      "ver": "9ba55b87025e617da4315bc5c9dfe021ac88d168"
+      "ver": "23ec3d8509aec75e3e272bf0cc6e07f432168f10"
     }
   },
   "26": {
@@ -399,7 +399,7 @@
     "_meta": {
       "title": "Samurai Forge V2 \u00b7 Prompts \u00b7 Writer Reference",
       "cnr_id": "ComfyUI-PromptForge",
-      "ver": "9ba55b87025e617da4315bc5c9dfe021ac88d168"
+      "ver": "23ec3d8509aec75e3e272bf0cc6e07f432168f10"
     }
   }
 }
