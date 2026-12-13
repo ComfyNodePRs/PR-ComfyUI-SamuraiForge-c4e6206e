@@ -101,7 +101,8 @@ def evolve(pipe, section=None, settings=None, artifacts=None, invalidate=()):
     return result
 
 
-_FAMILY_BY_MODEL = {"Krea2": "krea2", "MOSSImage": "moss_image", "Anima": "anima", "MiniMaxH3Image": "minimax_image", "MiniMaxH3VideoVAE": "minimax_h3"}
+_FAMILY_BY_MODEL = {"Krea2": "krea2", "MOSSImage": "moss_image", "Anima": "anima", "MiniMaxH3Image": "minimax_image",
+                    "MiniMaxH3": "minimax_h3", "MiniMaxH3VideoVAE": "minimax_h3"}
 
 
 def family_of_model(model):

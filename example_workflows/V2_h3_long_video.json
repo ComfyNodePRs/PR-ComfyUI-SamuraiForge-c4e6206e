@@ -34,12 +34,16 @@
         {
           "name": "model",
           "type": "MODEL",
-          "links": []
+          "links": [
+            2
+          ]
         },
         {
           "name": "clip",
           "type": "CLIP",
-          "links": []
+          "links": [
+            3
+          ]
         },
         {
           "name": "vae",
@@ -89,7 +93,7 @@
         "clip_name": "<SELECT_H3_TEXT_ENCODER>",
         "vae_name": "<SELECT_H3_VIDEO_VAE>",
         "audio_vae_name": "<SELECT_H3_AUDIO_VAE>",
-        "decode_vae_name": "<SELECT_IMAGE_VAE>",
+        "decode_vae_name": "same",
         "weight_dtype": "default",
         "optimize_for": "balanced",
         "family": "minimax_h3"
@@ -130,7 +134,9 @@
         {
           "name": "SAMURAI_V2_PIPE",
           "type": "SAMURAI_V2_PIPE",
-          "links": []
+          "links": [
+            13
+          ]
         },
         {
           "name": "model",
@@ -221,7 +227,9 @@
         {
           "name": "SAMURAI_V2_PIPE",
           "type": "SAMURAI_V2_PIPE",
-          "links": []
+          "links": [
+            14
+          ]
         }
       ],
       "title": "Preview",
@@ -414,7 +422,9 @@
         {
           "name": "SAMURAI_V2_PIPE",
           "type": "SAMURAI_V2_PIPE",
-          "links": []
+          "links": [
+            20
+          ]
         }
       ],
       "title": "First Pass Preview",
@@ -477,12 +487,16 @@
         {
           "name": "SAMURAI_V2_PIPE",
           "type": "SAMURAI_V2_PIPE",
-          "links": []
+          "links": [
+            21
+          ]
         },
         {
           "name": "frames",
           "type": "IMAGE",
-          "links": []
+          "links": [
+            9
+          ]
         },
         {
           "name": "fps",
@@ -555,12 +569,16 @@
         {
           "name": "SAMURAI_V2_PIPE",
           "type": "SAMURAI_V2_PIPE",
-          "links": []
+          "links": [
+            22
+          ]
         },
         {
           "name": "frames",
           "type": "IMAGE",
-          "links": []
+          "links": [
+            11
+          ]
         }
       ],
       "title": "Optional Cleanup",
@@ -738,7 +756,9 @@
         {
           "name": "SAMURAI_V2_PIPE",
           "type": "SAMURAI_V2_PIPE",
-          "links": []
+          "links": [
+            24
+          ]
         }
       ],
       "title": "Presets",
@@ -869,7 +889,9 @@
         {
           "name": "SAMURAI_V2_PIPE",
           "type": "SAMURAI_V2_PIPE",
-          "links": []
+          "links": [
+            17
+          ]
         }
       ],
       "title": "Sampling",
@@ -931,7 +953,9 @@
         {
           "name": "SAMURAI_V2_PIPE",
           "type": "SAMURAI_V2_PIPE",
-          "links": []
+          "links": [
+            18
+          ]
         }
       ],
       "title": "Second pass",
@@ -983,7 +1007,9 @@
         {
           "name": "SAMURAI_V2_PIPE",
           "type": "SAMURAI_V2_PIPE",
-          "links": []
+          "links": [
+            15
+          ]
         },
         {
           "name": "model",
@@ -1046,7 +1072,9 @@
         {
           "name": "SAMURAI_V2_PIPE",
           "type": "SAMURAI_V2_PIPE",
-          "links": []
+          "links": [
+            16
+          ]
         },
         {
           "name": "model",

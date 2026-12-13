@@ -24,7 +24,7 @@
     "inputs": {
       "loras": "{\"filter\":\"all\",\"items\":[]}",
       "layer_controls": "auto",
-      "seed": 3267177479,
+      "seed": 2140313590,
       "skip_mismatched": true,
       "balance": false,
       "balance_floor": 0,
@@ -128,7 +128,7 @@
   "11": {
     "inputs": {
       "writer_preset": "auto",
-      "seed": 1195194887,
+      "seed": 2519405387,
       "max_tokens": 4096,
       "style_prefix": "",
       "temperature": 0.7,
@@ -159,11 +159,11 @@
       "api_profile": "",
       "api_fallback": true,
       "auto_loras": false,
+      "Auto LoRAs\u2026": null,
+      "Connect and load models": null,
       "Save API profile": null,
       "Delete API profile": null,
       "API key from .env": null,
-      "Auto LoRAs\u2026": null,
-      "Connect and load models": null,
       "saved writer preset": "Distill Heretic 3.8 \u00b7 daily (thinks)",
       "Save writer preset": null,
       "Delete writer preset": null,
@@ -213,7 +213,7 @@
   },
   "14": {
     "inputs": {
-      "seed": 9233855588797727000,
+      "seed": 1945251114844158000,
       "steps": 8,
       "cfg": 1,
       "sampler_name": "lcm",
@@ -382,7 +382,7 @@
     "_meta": {
       "title": "Samurai Forge V2 \u00b7 Image \u00b7 Image References",
       "cnr_id": "ComfyUI-PromptForge",
-      "ver": "0914f7f4e9391041a9f296f7e2dfacb58bc3194c"
+      "ver": "8990ab2eef05c409016cc93906cc18a232a1f62e"
     }
   },
   "26": {
@@ -399,7 +399,7 @@
     "_meta": {
       "title": "Samurai Forge V2 \u00b7 Prompts \u00b7 Writer Reference",
       "cnr_id": "ComfyUI-PromptForge",
-      "ver": "0914f7f4e9391041a9f296f7e2dfacb58bc3194c"
+      "ver": "8990ab2eef05c409016cc93906cc18a232a1f62e"
     }
   }
 }
