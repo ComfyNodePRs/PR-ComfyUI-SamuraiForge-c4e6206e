@@ -818,6 +818,24 @@ function buildUI(node) {
     fit(!sizedOnce);
   }
 
+    // a LoRA that has left the folders must not haunt the list: drop stack entries without a file on disk
+    async function pruneMissing(node) {
+      try {
+        const response = await api.fetchApi("/samuraiforge/v2/loras");
+        if (!response.ok) return;
+        const present = new Set(((await response.json()).loras || []).map((entry) => String(entry.name || "").toLowerCase()));
+        if (!present.size) return;
+        const rows = readState(node);
+        const base = (name) => String(name || "").split("/").pop().toLowerCase();
+        const alive = rows.filter((row) => present.has(String(row.name).toLowerCase())
+          || [...present].some((name) => base(name) === base(row.name)));
+        if (alive.length === rows.length) return;
+        console.info(`[Samurai Forge] dropped ${rows.length - alive.length} missing LoRA${rows.length - alive.length === 1 ? "" : "s"} from the stack:`,
+          rows.filter((row) => !alive.includes(row)).map((row) => row.name));
+        edit(node, (list) => list.splice(0, list.length, ...alive), false);
+      } catch { /* offline or the list is unavailable: keep the entries */ }
+    }
+
   async function reload(rescan = false) {
     try {
       const response = await api.fetchApi(rescan ? "/samuraiforge/v2/loras?refresh=1" : "/samuraiforge/v2/loras");
@@ -934,6 +952,7 @@ app.registerExtension({
     nodeType.prototype.onConfigure = function () {
       const result = configure?.apply(this, arguments);
       this.samuraiforgeV2Refresh?.();
+      pruneMissing(this);
       return result;
     };
   },
