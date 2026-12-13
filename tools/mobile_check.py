@@ -49,7 +49,7 @@ def main():
                 key = types.get(str(nid))
                 if key is None:
                     continue
-                suffix = re.sub(r"^(SAMURAI|PROMPTFORGE)_V2_", "", key)
+                suffix = re.sub(r"^SAMURAI_V2_", "", key)
                 base = re.sub(r"_\d+$", "", role)
                 want = roles.get(suffix)
                 checked += 1

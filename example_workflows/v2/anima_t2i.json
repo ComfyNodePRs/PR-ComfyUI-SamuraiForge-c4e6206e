@@ -16,7 +16,63 @@
       "flags": {},
       "order": 0,
       "mode": 0,
-      "inputs": [],
+      "inputs": [
+        {
+          "name": "family",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "model",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "clip",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "vae",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "weight_dtype",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "optimize_for",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "clip_device",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "second_model",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "edit_model",
+          "type": "BOOLEAN",
+          "link": null
+        },
+        {
+          "name": "edit_frame",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "edit_mode",
+          "type": "COMBO",
+          "link": null
+        }
+      ],
       "outputs": [
         {
           "name": "pipe",
@@ -105,6 +161,36 @@
       "order": 1,
       "mode": 0,
       "inputs": [
+        {
+          "name": "loras",
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "layer_controls",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "skip_mismatched",
+          "type": "BOOLEAN",
+          "link": null
+        },
+        {
+          "name": "balance",
+          "type": "BOOLEAN",
+          "link": null
+        },
+        {
+          "name": "balance_floor",
+          "type": "FLOAT",
+          "link": null
+        },
         {
           "name": "pipe",
           "type": "SAMURAI_V2_PIPE",
@@ -199,6 +285,46 @@
       "mode": 0,
       "inputs": [
         {
+          "name": "sizing",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "preset",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "aspect",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "megapixels",
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "name": "orientation",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "batch_size",
+          "type": "INT",
+          "link": null
+        },
+        {
           "name": "pipe",
           "type": "SAMURAI_V2_PIPE",
           "link": 1
@@ -209,6 +335,11 @@
           "link": null
         },
         {
+          "name": "seconds",
+          "type": "FLOAT",
+          "link": null
+        },
+        {
           "name": "image",
           "type": "IMAGE",
           "link": null
@@ -216,6 +347,16 @@
         {
           "name": "mask",
           "type": "MASK",
+          "link": null
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "divisible_by",
+          "type": "COMBO",
           "link": null
         }
       ],
@@ -297,9 +438,104 @@
       "mode": 0,
       "inputs": [
         {
+          "name": "source",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "negative",
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "subject_1",
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "subject_2",
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "subject_3",
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "camera",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "shot",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "angle",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "notes",
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "soundscape",
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "music",
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "generation",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "negative_goes_to",
+          "type": "COMBO",
+          "link": null
+        },
+        {
           "name": "pipe",
           "type": "SAMURAI_V2_PIPE",
           "link": 4
+        },
+        {
+          "name": "text_in",
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "idea_advanced",
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "style",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "edit_mode",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "edit_frame",
+          "type": "COMBO",
+          "link": null
         }
       ],
       "outputs": [
@@ -400,6 +636,66 @@
       "mode": 0,
       "inputs": [
         {
+          "name": "writer_preset",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "max_tokens",
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "style_prefix",
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "temperature",
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "name": "top_p",
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "name": "top_k",
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "repetition_penalty",
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "name": "presence_penalty",
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "name": "thinking",
+          "type": "BOOLEAN",
+          "link": null
+        },
+        {
+          "name": "checks",
+          "type": "BOOLEAN",
+          "link": null
+        },
+        {
+          "name": "retries",
+          "type": "COMBO",
+          "link": null
+        },
+        {
           "name": "pipe",
           "type": "SAMURAI_V2_PIPE",
           "link": 5
@@ -410,8 +706,113 @@
           "link": null
         },
         {
+          "name": "text",
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "min_p",
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "name": "length_words",
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "thinking_tokens",
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "agentic",
+          "type": "BOOLEAN",
+          "link": null
+        },
+        {
+          "name": "revisions",
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "writer_llm",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "llm_quantization",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "llm_context_size",
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "llm_local_path",
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "llm_mmproj_path",
+          "type": "STRING",
+          "link": null
+        },
+        {
           "name": "clip",
           "type": "CLIP",
+          "link": null
+        },
+        {
+          "name": "llm_backend",
+          "type": "BOOLEAN",
+          "link": null
+        },
+        {
+          "name": "api_url",
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "api_key",
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "api_type",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "api_model",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "api_model_custom",
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "api_sampling",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "api_profile",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "api_fallback",
+          "type": "BOOLEAN",
+          "link": null
+        },
+        {
+          "name": "auto_loras",
+          "type": "BOOLEAN",
           "link": null
         }
       ],
@@ -552,13 +953,8 @@
           "link": 6
         },
         {
-          "name": "prompt",
-          "type": "",
-          "link": null
-        },
-        {
-          "name": "extra_pnginfo",
-          "type": "",
+          "name": "text",
+          "type": "STRING",
           "link": null
         }
       ],
@@ -607,6 +1003,36 @@
       "mode": 0,
       "inputs": [
         {
+          "name": "task",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "clip_skip",
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "pipe_format",
+          "type": "BOOLEAN",
+          "link": null
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "batch_size",
+          "type": "INT",
+          "link": null
+        },
+        {
           "name": "pipe",
           "type": "SAMURAI_V2_PIPE",
           "link": 8
@@ -614,6 +1040,11 @@
         {
           "name": "model",
           "type": "MODEL",
+          "link": null
+        },
+        {
+          "name": "text",
+          "type": "STRING",
           "link": null
         },
         {
@@ -629,6 +1060,11 @@
         {
           "name": "latent",
           "type": "LATENT",
+          "link": null
+        },
+        {
+          "name": "moss_edit_format",
+          "type": "COMBO",
           "link": null
         }
       ],
@@ -708,6 +1144,66 @@
       "mode": 0,
       "inputs": [
         {
+          "name": "seed",
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "steps",
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "cfg",
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "name": "sampler_name",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "scheduler",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "denoise",
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "name": "refine_denoise",
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "name": "refine_steps",
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "use_nag",
+          "type": "BOOLEAN",
+          "link": null
+        },
+        {
+          "name": "nag_phi",
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "name": "nag_tau",
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "name": "nag_alpha",
+          "type": "FLOAT",
+          "link": null
+        },
+        {
           "name": "pipe",
           "type": "SAMURAI_V2_PIPE",
           "link": 7
@@ -715,6 +1211,61 @@
         {
           "name": "model",
           "type": "MODEL",
+          "link": null
+        },
+        {
+          "name": "easycache",
+          "type": "BOOLEAN",
+          "link": null
+        },
+        {
+          "name": "easycache_threshold",
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "name": "second_stage",
+          "type": "BOOLEAN",
+          "link": null
+        },
+        {
+          "name": "refine_sampler",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "refine_scheduler",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "refine_cfg",
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "name": "refine_seed_mode",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "refine_seed",
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "refine_mode",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "stage2_start",
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "name": "refine_noise_correct",
+          "type": "BOOLEAN",
           "link": null
         }
       ],
@@ -895,6 +1446,16 @@
       "mode": 0,
       "inputs": [
         {
+          "name": "method",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "scale",
+          "type": "FLOAT",
+          "link": null
+        },
+        {
           "name": "pipe",
           "type": "SAMURAI_V2_PIPE",
           "link": 10
@@ -902,6 +1463,21 @@
         {
           "name": "latent",
           "type": "LATENT",
+          "link": null
+        },
+        {
+          "name": "mode",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "percent",
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "name": "megapixels",
+          "type": "FLOAT",
           "link": null
         }
       ],
@@ -978,6 +1554,11 @@
           "name": "latent",
           "type": "LATENT",
           "link": null
+        },
+        {
+          "name": "output_scale",
+          "type": "FLOAT",
+          "link": null
         }
       ],
       "outputs": [
@@ -1025,6 +1606,11 @@
       "mode": 0,
       "inputs": [
         {
+          "name": "filename_prefix",
+          "type": "STRING",
+          "link": null
+        },
+        {
           "name": "pipe",
           "type": "SAMURAI_V2_PIPE",
           "link": 13
@@ -1035,13 +1621,8 @@
           "link": null
         },
         {
-          "name": "prompt",
-          "type": "",
-          "link": null
-        },
-        {
-          "name": "extra_pnginfo",
-          "type": "",
+          "name": "save",
+          "type": "BOOLEAN",
           "link": null
         }
       ],
@@ -1094,6 +1675,21 @@
       "order": 13,
       "mode": 0,
       "inputs": [
+        {
+          "name": "preset_name",
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "presets",
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "include_text",
+          "type": "BOOLEAN",
+          "link": null
+        },
         {
           "name": "pipe",
           "type": "SAMURAI_V2_PIPE",
@@ -1151,16 +1747,6 @@
           "name": "pipe",
           "type": "SAMURAI_V2_PIPE",
           "link": 16
-        },
-        {
-          "name": "prompt",
-          "type": "",
-          "link": null
-        },
-        {
-          "name": "extra_pnginfo",
-          "type": "",
-          "link": null
         }
       ],
       "outputs": [
@@ -1264,16 +1850,6 @@
           "name": "pipe",
           "type": "SAMURAI_V2_PIPE",
           "link": 14
-        },
-        {
-          "name": "prompt",
-          "type": "",
-          "link": null
-        },
-        {
-          "name": "extra_pnginfo",
-          "type": "",
-          "link": null
         }
       ],
       "outputs": [
@@ -1348,6 +1924,21 @@
           "name": "pipe",
           "type": "SAMURAI_V2_PIPE",
           "link": 3
+        },
+        {
+          "name": "image",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "enabled",
+          "type": "BOOLEAN",
+          "link": null
+        },
+        {
+          "name": "instructions",
+          "type": "STRING",
+          "link": null
         },
         {
           "name": "image_in",

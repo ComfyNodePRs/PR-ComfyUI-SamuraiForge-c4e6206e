@@ -69,7 +69,7 @@ HIDDEN = {"control_after_generate", "control_filter_list", "upload"}
 
 
 def _suffix(key):
-    for prefix in ("SAMURAI_V2_", "PROMPTFORGE_V2_"):
+    for prefix in ("SAMURAI_V2_",):
         if key.startswith(prefix):
             return key[len(prefix):]
     return None
@@ -113,7 +113,7 @@ def widgets_table():
             js_only[name] = {"kind": JS_KINDS.get(name, "none"), "value": "json"}
         entry = {"order": order, "js_only": js_only, "hidden_slots": [name for name in order if name in HIDDEN]}
         out[key] = entry
-        alias = key.replace("SAMURAI_", "PROMPTFORGE_", 1)
+        alias = key
         if alias != key:
             out.setdefault(alias, entry)
     return out
@@ -130,7 +130,7 @@ routes = PromptServer.instance.routes
 @routes.get(f"{PREFIX}/mobile/info")
 async def info(request):
     return web.json_response({"pack": "Samurai Forge", "registry": "ComfyUI-PromptForge", "version": _version(), "api": API_LEVEL,
-                              "route_prefix": PREFIX, "event_prefix": "samuraiforge.", "class_prefixes": ["SAMURAI_", "PROMPTFORGE_"],
+                              "route_prefix": PREFIX, "event_prefix": "samuraiforge.", "class_prefixes": ["SAMURAI_"],
                               "features": list(FEATURES)}, headers=NO_STORE)
 
 

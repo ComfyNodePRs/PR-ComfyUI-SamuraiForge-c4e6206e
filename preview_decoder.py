@@ -61,7 +61,8 @@ class H3Decoder:
         self.model = TAEHV(latent_channels=24)
         self.model.patch_size = 1
         self.model.decoder[22] = conv(64, 3)
-        self.model.load_state_dict({key: value for key, value in state.items()}, strict=False)
+        # TAEHV names its layers "decoder.N.…"; the file hands them over flat, so put the prefix back
+        self.model.load_state_dict({"decoder." + key: value for key, value in state.items()}, strict=False)
         self.model = self.model.eval().to(device=device, dtype=dtype)
         self.device, self.dtype = device, dtype
         self.channels = 24

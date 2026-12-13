@@ -19,7 +19,63 @@
       "order": 0,
       "mode": 0,
       "showAdvanced": null,
-      "inputs": [],
+      "inputs": [
+        {
+          "name": "family",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "model",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "clip",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "vae",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "weight_dtype",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "optimize_for",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "clip_device",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "second_model",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "edit_model",
+          "type": "BOOLEAN",
+          "link": null
+        },
+        {
+          "name": "edit_frame",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "edit_mode",
+          "type": "COMBO",
+          "link": null
+        }
+      ],
       "outputs": [
         {
           "name": "pipe",
@@ -75,8 +131,8 @@
       "widgets_values": [
         "moss_image",
         "<SELECT_DIFFUSION_MODEL>",
-        "<SELECT_TEXT_ENCODER>",
-        "<SELECT_IMAGE_VAE>",
+        "[te] Qwen3.5-9B-heretic-ara-v1-nvfp4-convrot-int8/qwen3.5-9b-heretic-ara-v1_nvfp4_convrot_int8.safetensors",
+        "flux2-vae.safetensors",
         "auto",
         "balanced",
         "default",
@@ -88,8 +144,8 @@
       "widgets_values_named": {
         "family": "moss_image",
         "model": "<SELECT_DIFFUSION_MODEL>",
-        "clip": "<SELECT_TEXT_ENCODER>",
-        "vae": "<SELECT_IMAGE_VAE>",
+        "clip": "[te] Qwen3.5-9B-heretic-ara-v1-nvfp4-convrot-int8/qwen3.5-9b-heretic-ara-v1_nvfp4_convrot_int8.safetensors",
+        "vae": "flux2-vae.safetensors",
         "weight_dtype": "auto",
         "optimize_for": "balanced",
         "clip_device": "default",
@@ -119,6 +175,36 @@
       "mode": 0,
       "showAdvanced": null,
       "inputs": [
+        {
+          "name": "loras",
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "layer_controls",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "skip_mismatched",
+          "type": "BOOLEAN",
+          "link": null
+        },
+        {
+          "name": "balance",
+          "type": "BOOLEAN",
+          "link": null
+        },
+        {
+          "name": "balance_floor",
+          "type": "FLOAT",
+          "link": null
+        },
         {
           "name": "pipe",
           "type": "SAMURAI_V2_PIPE",
@@ -182,7 +268,7 @@
       "widgets_values": [
         "{\"filter\":\"all\",\"items\":[{\"name\":\"MOSS Image/tool/moss_image_edit_lora_rank_64_bf16.safetensors\",\"enabled\":true,\"model_strength\":1,\"clip_strength\":null,\"part\":\"all\",\"layers\":\"all\",\"rank\":0,\"random\":false,\"min\":0.6,\"max\":1}]}",
         "auto",
-        3276860411,
+        0,
         "fixed",
         true,
         false,
@@ -191,7 +277,7 @@
       "widgets_values_named": {
         "loras": "{\"filter\":\"all\",\"items\":[{\"name\":\"MOSS Image/tool/moss_image_edit_lora_rank_64_bf16.safetensors\",\"enabled\":true,\"model_strength\":1,\"clip_strength\":null,\"part\":\"all\",\"layers\":\"all\",\"rank\":0,\"random\":false,\"min\":0.6,\"max\":1}]}",
         "layer_controls": "auto",
-        "seed": 3276860411,
+        "seed": 0,
         "skip_mismatched": true,
         "balance": false,
         "balance_floor": 0
@@ -216,6 +302,46 @@
       "showAdvanced": null,
       "inputs": [
         {
+          "name": "sizing",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "preset",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "aspect",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "megapixels",
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "name": "orientation",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "batch_size",
+          "type": "INT",
+          "link": null
+        },
+        {
           "name": "pipe",
           "type": "SAMURAI_V2_PIPE",
           "link": 1
@@ -226,6 +352,11 @@
           "link": null
         },
         {
+          "name": "seconds",
+          "type": "FLOAT",
+          "link": null
+        },
+        {
           "name": "image",
           "type": "IMAGE",
           "link": null
@@ -233,6 +364,16 @@
         {
           "name": "mask",
           "type": "MASK",
+          "link": null
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "divisible_by",
+          "type": "COMBO",
           "link": null
         }
       ],
@@ -319,9 +460,104 @@
       "showAdvanced": null,
       "inputs": [
         {
+          "name": "source",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "negative",
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "subject_1",
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "subject_2",
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "subject_3",
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "camera",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "shot",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "angle",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "notes",
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "soundscape",
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "music",
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "generation",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "negative_goes_to",
+          "type": "COMBO",
+          "link": null
+        },
+        {
           "name": "pipe",
           "type": "SAMURAI_V2_PIPE",
           "link": 5
+        },
+        {
+          "name": "text_in",
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "idea_advanced",
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "style",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "edit_mode",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "edit_frame",
+          "type": "COMBO",
+          "link": null
         }
       ],
       "outputs": [
@@ -383,7 +619,6 @@
         "image",
         "writer and encoder",
         "",
-        "",
         "none",
         "in-place",
         "fit base reference"
@@ -429,6 +664,66 @@
       "showAdvanced": null,
       "inputs": [
         {
+          "name": "writer_preset",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "max_tokens",
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "style_prefix",
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "temperature",
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "name": "top_p",
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "name": "top_k",
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "repetition_penalty",
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "name": "presence_penalty",
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "name": "thinking",
+          "type": "BOOLEAN",
+          "link": null
+        },
+        {
+          "name": "checks",
+          "type": "BOOLEAN",
+          "link": null
+        },
+        {
+          "name": "retries",
+          "type": "COMBO",
+          "link": null
+        },
+        {
           "name": "pipe",
           "type": "SAMURAI_V2_PIPE",
           "link": 6
@@ -439,8 +734,113 @@
           "link": null
         },
         {
+          "name": "text",
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "min_p",
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "name": "length_words",
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "thinking_tokens",
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "agentic",
+          "type": "BOOLEAN",
+          "link": null
+        },
+        {
+          "name": "revisions",
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "writer_llm",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "llm_quantization",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "llm_context_size",
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "llm_local_path",
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "llm_mmproj_path",
+          "type": "STRING",
+          "link": null
+        },
+        {
           "name": "clip",
           "type": "CLIP",
+          "link": null
+        },
+        {
+          "name": "llm_backend",
+          "type": "BOOLEAN",
+          "link": null
+        },
+        {
+          "name": "api_url",
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "api_key",
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "api_type",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "api_model",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "api_model_custom",
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "api_sampling",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "api_profile",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "api_fallback",
+          "type": "BOOLEAN",
+          "link": null
+        },
+        {
+          "name": "auto_loras",
+          "type": "BOOLEAN",
           "link": null
         }
       ],
@@ -490,7 +890,7 @@
       },
       "widgets_values": [
         "auto",
-        2210604368,
+        0,
         "fixed",
         4096,
         "",
@@ -500,9 +900,8 @@
         1,
         0.4,
         true,
-        "off",
-        "off",
-        "",
+        true,
+        "1",
         0.04,
         0,
         2048,
@@ -513,7 +912,7 @@
         0,
         "",
         "",
-        "local",
+        false,
         "",
         "",
         "auto",
@@ -521,12 +920,12 @@
         "",
         "node",
         "",
-        "on",
-        "off"
+        true,
+        false
       ],
       "widgets_values_named": {
         "writer_preset": "auto",
-        "seed": 2210604368,
+        "seed": 0,
         "max_tokens": 4096,
         "style_prefix": "",
         "temperature": 0.6,
@@ -535,8 +934,8 @@
         "repetition_penalty": 1,
         "presence_penalty": 0.4,
         "thinking": true,
-        "checks": false,
-        "retries": "off",
+        "checks": true,
+        "retries": "1",
         "text": "",
         "min_p": 0.04,
         "length_words": 0,
@@ -584,13 +983,8 @@
           "link": 7
         },
         {
-          "name": "prompt",
-          "type": "",
-          "link": null
-        },
-        {
-          "name": "extra_pnginfo",
-          "type": "",
+          "name": "text",
+          "type": "STRING",
           "link": null
         }
       ],
@@ -616,9 +1010,7 @@
         "samuraiforge_role": "prompt_review",
         "samuraiforge_v2_widget_values": {}
       },
-      "widgets_values": [
-        ""
-      ],
+      "widgets_values": [],
       "widgets_values_named": {
         "text": ""
       },
@@ -642,6 +1034,36 @@
       "showAdvanced": null,
       "inputs": [
         {
+          "name": "task",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "clip_skip",
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "pipe_format",
+          "type": "BOOLEAN",
+          "link": null
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "batch_size",
+          "type": "INT",
+          "link": null
+        },
+        {
           "name": "pipe",
           "type": "SAMURAI_V2_PIPE",
           "link": 9
@@ -649,6 +1071,11 @@
         {
           "name": "model",
           "type": "MODEL",
+          "link": null
+        },
+        {
+          "name": "text",
+          "type": "STRING",
           "link": null
         },
         {
@@ -664,6 +1091,11 @@
         {
           "name": "latent",
           "type": "LATENT",
+          "link": null
+        },
+        {
+          "name": "moss_edit_format",
+          "type": "COMBO",
           "link": null
         }
       ],
@@ -713,7 +1145,6 @@
         1024,
         1024,
         1,
-        "",
         "Moss-Image-Edit"
       ],
       "widgets_values_named": {
@@ -746,6 +1177,66 @@
       "showAdvanced": null,
       "inputs": [
         {
+          "name": "seed",
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "steps",
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "cfg",
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "name": "sampler_name",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "scheduler",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "denoise",
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "name": "refine_denoise",
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "name": "refine_steps",
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "use_nag",
+          "type": "BOOLEAN",
+          "link": null
+        },
+        {
+          "name": "nag_phi",
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "name": "nag_tau",
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "name": "nag_alpha",
+          "type": "FLOAT",
+          "link": null
+        },
+        {
           "name": "pipe",
           "type": "SAMURAI_V2_PIPE",
           "link": 8
@@ -753,6 +1244,61 @@
         {
           "name": "model",
           "type": "MODEL",
+          "link": null
+        },
+        {
+          "name": "easycache",
+          "type": "BOOLEAN",
+          "link": null
+        },
+        {
+          "name": "easycache_threshold",
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "name": "second_stage",
+          "type": "BOOLEAN",
+          "link": null
+        },
+        {
+          "name": "refine_sampler",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "refine_scheduler",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "refine_cfg",
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "name": "refine_seed_mode",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "refine_seed",
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "refine_mode",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "stage2_start",
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "name": "refine_noise_correct",
+          "type": "BOOLEAN",
           "link": null
         }
       ],
@@ -793,7 +1339,7 @@
         }
       },
       "widgets_values": [
-        815649781757571,
+        0,
         "fixed",
         25,
         2.5,
@@ -804,7 +1350,7 @@
         8,
         false,
         4,
-        2.6,
+        2.5,
         0.25,
         false,
         0.2,
@@ -819,7 +1365,7 @@
         true
       ],
       "widgets_values_named": {
-        "seed": 815649781757571,
+        "seed": 0,
         "steps": 25,
         "cfg": 2.5,
         "sampler_name": "er_sde",
@@ -829,7 +1375,7 @@
         "refine_steps": 8,
         "use_nag": false,
         "nag_phi": 4,
-        "nag_tau": 2.6,
+        "nag_tau": 2.5,
         "nag_alpha": 0.25,
         "easycache": false,
         "easycache_threshold": 0.2,
@@ -939,6 +1485,16 @@
       "showAdvanced": null,
       "inputs": [
         {
+          "name": "method",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "scale",
+          "type": "FLOAT",
+          "link": null
+        },
+        {
           "name": "pipe",
           "type": "SAMURAI_V2_PIPE",
           "link": 11
@@ -946,6 +1502,21 @@
         {
           "name": "latent",
           "type": "LATENT",
+          "link": null
+        },
+        {
+          "name": "mode",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "percent",
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "name": "megapixels",
+          "type": "FLOAT",
           "link": null
         }
       ],
@@ -1026,6 +1597,11 @@
           "name": "latent",
           "type": "LATENT",
           "link": null
+        },
+        {
+          "name": "output_scale",
+          "type": "FLOAT",
+          "link": null
         }
       ],
       "outputs": [
@@ -1078,6 +1654,11 @@
       "showAdvanced": null,
       "inputs": [
         {
+          "name": "filename_prefix",
+          "type": "STRING",
+          "link": null
+        },
+        {
           "name": "pipe",
           "type": "SAMURAI_V2_PIPE",
           "link": 14
@@ -1088,13 +1669,8 @@
           "link": null
         },
         {
-          "name": "prompt",
-          "type": "",
-          "link": null
-        },
-        {
-          "name": "extra_pnginfo",
-          "type": "",
+          "name": "save",
+          "type": "BOOLEAN",
           "link": null
         }
       ],
@@ -1150,6 +1726,21 @@
       "mode": 0,
       "showAdvanced": null,
       "inputs": [
+        {
+          "name": "preset_name",
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "presets",
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "include_text",
+          "type": "BOOLEAN",
+          "link": null
+        },
         {
           "name": "pipe",
           "type": "SAMURAI_V2_PIPE",
@@ -1210,16 +1801,6 @@
           "name": "pipe",
           "type": "SAMURAI_V2_PIPE",
           "link": 17
-        },
-        {
-          "name": "prompt",
-          "type": "",
-          "link": null
-        },
-        {
-          "name": "extra_pnginfo",
-          "type": "",
-          "link": null
         }
       ],
       "outputs": [
@@ -1331,16 +1912,6 @@
           "name": "pipe",
           "type": "SAMURAI_V2_PIPE",
           "link": 15
-        },
-        {
-          "name": "prompt",
-          "type": "",
-          "link": null
-        },
-        {
-          "name": "extra_pnginfo",
-          "type": "",
-          "link": null
         }
       ],
       "outputs": [
@@ -1459,6 +2030,46 @@
       ],
       "inputs": [
         {
+          "name": "items",
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "mask_mode",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "crop_padding",
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "name": "mask_grow",
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "mask_feather",
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "fill_holes",
+          "type": "BOOLEAN",
+          "link": null
+        },
+        {
+          "name": "clear_disconnected",
+          "type": "BOOLEAN",
+          "link": null
+        },
+        {
+          "name": "min_island",
+          "type": "FLOAT",
+          "link": null
+        },
+        {
           "name": "pipe",
           "type": "SAMURAI_V2_PIPE",
           "link": 3
@@ -1467,13 +2078,18 @@
           "name": "extra_images",
           "type": "COMFY_AUTOGROW_V3",
           "link": null
+        },
+        {
+          "name": "sam3_checkpoint",
+          "type": "COMBO",
+          "link": null
         }
       ],
       "properties": {
         "Node name for S&R": "SAMURAI_V2_IMAGE_REFERENCES"
       },
       "widgets_values": [
-        "[{\"kind\": \"image\", \"file\": \"samuraiforge_test/ref_adult.png\", \"name\": \"Picture 1\", \"description\": \"\", \"enabled\": true}, {\"kind\": \"image\", \"file\": \"samuraiforge_test/ref_clean2.png\", \"name\": \"Picture 2\", \"description\": \"\", \"enabled\": false}]",
+        "[{\"kind\": \"image\", \"file\": \"<INPUT_REFERENCE_1.png>\", \"name\": \"\", \"description\": \"\", \"enabled\": true, \"focus\": \"\", \"focus_crop\": true, \"focus_background\": \"keep\", \"focus_padding\": 0.15, \"focus_threshold\": 0.5, \"focus_grow\": 0, \"focus_feather\": 2}, {\"kind\": \"image\", \"file\": \"<INPUT_REFERENCE_2.png>\", \"name\": \"\", \"description\": \"\", \"enabled\": false, \"focus\": \"\", \"focus_crop\": true, \"focus_background\": \"keep\", \"focus_padding\": 0.15, \"focus_threshold\": 0.5, \"focus_grow\": 0, \"focus_feather\": 2}, {\"kind\": \"image\", \"file\": \"<INPUT_REFERENCE_3.png>\", \"name\": \"\", \"description\": \"\", \"enabled\": false, \"focus\": \"\", \"focus_crop\": true, \"focus_background\": \"keep\", \"focus_padding\": 0.15, \"focus_threshold\": 0.5, \"focus_grow\": 0, \"focus_feather\": 2}]",
         "no mask",
         0.15,
         0,
@@ -1484,7 +2100,7 @@
         "auto"
       ],
       "widgets_values_named": {
-        "items": "[{\"kind\": \"image\", \"file\": \"samuraiforge_test/ref_adult.png\", \"name\": \"Picture 1\", \"description\": \"\", \"enabled\": true}, {\"kind\": \"image\", \"file\": \"samuraiforge_test/ref_clean2.png\", \"name\": \"Picture 2\", \"description\": \"\", \"enabled\": false}]",
+        "items": "[{\"kind\": \"image\", \"file\": \"<INPUT_REFERENCE_1.png>\", \"name\": \"\", \"description\": \"\", \"enabled\": true, \"focus\": \"\", \"focus_crop\": true, \"focus_background\": \"keep\", \"focus_padding\": 0.15, \"focus_threshold\": 0.5, \"focus_grow\": 0, \"focus_feather\": 2}, {\"kind\": \"image\", \"file\": \"<INPUT_REFERENCE_2.png>\", \"name\": \"\", \"description\": \"\", \"enabled\": false, \"focus\": \"\", \"focus_crop\": true, \"focus_background\": \"keep\", \"focus_padding\": 0.15, \"focus_threshold\": 0.5, \"focus_grow\": 0, \"focus_feather\": 2}, {\"kind\": \"image\", \"file\": \"<INPUT_REFERENCE_3.png>\", \"name\": \"\", \"description\": \"\", \"enabled\": false, \"focus\": \"\", \"focus_crop\": true, \"focus_background\": \"keep\", \"focus_padding\": 0.15, \"focus_threshold\": 0.5, \"focus_grow\": 0, \"focus_feather\": 2}]",
         "mask_mode": "no mask",
         "crop_padding": 0.15,
         "mask_grow": 0,
@@ -1525,6 +2141,21 @@
           "link": 4
         },
         {
+          "name": "image",
+          "type": "COMBO",
+          "link": null
+        },
+        {
+          "name": "enabled",
+          "type": "BOOLEAN",
+          "link": null
+        },
+        {
+          "name": "instructions",
+          "type": "STRING",
+          "link": null
+        },
+        {
           "name": "image_in",
           "type": "IMAGE",
           "link": null
@@ -1551,7 +2182,7 @@
       1,
       0,
       4,
-      0,
+      8,
       "SAMURAI_V2_PIPE"
     ],
     [
@@ -1559,7 +2190,7 @@
       4,
       0,
       2,
-      0,
+      6,
       "SAMURAI_V2_PIPE"
     ],
     [
@@ -1567,7 +2198,7 @@
       2,
       0,
       28,
-      0,
+      8,
       "SAMURAI_V2_PIPE"
     ],
     [
@@ -1583,7 +2214,7 @@
       29,
       0,
       10,
-      0,
+      14,
       "SAMURAI_V2_PIPE"
     ],
     [
@@ -1591,7 +2222,7 @@
       10,
       0,
       11,
-      0,
+      12,
       "SAMURAI_V2_PIPE"
     ],
     [
@@ -1607,7 +2238,7 @@
       12,
       0,
       14,
-      0,
+      12,
       "SAMURAI_V2_PIPE"
     ],
     [
@@ -1615,7 +2246,7 @@
       14,
       0,
       13,
-      0,
+      6,
       "SAMURAI_V2_PIPE"
     ],
     [
@@ -1631,7 +2262,7 @@
       15,
       0,
       16,
-      0,
+      2,
       "SAMURAI_V2_PIPE"
     ],
     [
@@ -1655,7 +2286,7 @@
       17,
       0,
       18,
-      0,
+      1,
       "SAMURAI_V2_PIPE"
     ],
     [
@@ -1671,7 +2302,7 @@
       22,
       0,
       19,
-      0,
+      3,
       "SAMURAI_V2_PIPE"
     ],
     [
@@ -1741,9 +2372,9 @@
       ]
     },
     "samuraiforge_v2": {
-      "template": "minimax_edit",
+      "template": "moss_edit",
       "blank": true,
-      "family": "minimax_image",
+      "family": "moss_image",
       "mode": "edit"
     },
     "reroutes": null

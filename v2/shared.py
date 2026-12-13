@@ -100,6 +100,12 @@ async def lora_library(request):
     return web.json_response(lora_loader.library())
 
 
+@PromptServer.instance.routes.get("/samuraiforge/v2/preview_decoders")
+async def preview_decoders(request):
+    from .. import preview_decoder
+    return web.json_response({"decoders": preview_decoder.decoder_names()})
+
+
 class WorkflowPresets(io.ComfyNode):
     @classmethod
     def define_schema(cls):

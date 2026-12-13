@@ -186,7 +186,9 @@ class H3Director(io.ComfyNode):
             pipe = Performance.execute(pipe, **settings_for(Performance, saved["performance"])).args[0]
         if saved.get("speedup"):
             pipe = H3Speedup.execute(pipe, **settings_for(H3Speedup, saved["speedup"])).args[0]
-        if saved.get("preview"):
+        # one preview only: an upstream Live Preview node has already patched the sampler, so the
+        # Director's saved copy must not patch it again (two decoders drawing two different frame sets)
+        if saved.get("preview") and not pipe["settings"].get("preview"):
             pipe = PreviewSettings.execute(pipe, **settings_for(PreviewSettings, saved["preview"])).args[0]
         entries = parse(items)
         clips = timeline_clips(saved.get("timeline", {}).get("clips", []), {item["id"]: item for item in entries if "id" in item})

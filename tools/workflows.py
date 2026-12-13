@@ -52,6 +52,44 @@ MODES = {"on": 0, "mute": 2, "bypass": 4}
 FILE_NAME = re.compile(r"\.(safetensors|gguf|ckpt|pt|pth|bin|png|jpe?g|webp|mp4|webm|mov|wav|mp3|flac|json|txt)$", re.I)
 TITLE_HEIGHT, GAP = 30, 20
 
+# ---- what a shown workflow hides ----
+# Only what you wrote as a prompt, the pictures/movies/sounds you feed in, and what you wrote about those.
+# Settings, switches, model and LoRA picks, names of technical things and all wiring stay readable.
+HIDDEN_TEXT = {"text", "negative", "idea", "request", "instructions", "description", "descriptions", "prompt",
+               "prompt_text", "story", "plan", "plan_story", "notes", "soundscape", "music", "lyrics", "dialogue",
+               "caption", "subject_1", "subject_2", "subject_3", "writer_reference", "remembered", "memory"}
+HIDDEN_MEDIA = re.compile(r"\.(png|jpe?g|webp|gif|bmp|tiff?|mp4|webm|mov|m4v|mkv|avi|wav|mp3|flac|ogg|m4a)$", re.I)
+SECRET_NAME = re.compile(r"(key|token|secret|password)", re.I)
+
+
+def visible(name, value):
+    """'yes' shown, 'no' hidden, 'blob' shown field by field."""
+    if not isinstance(value, str):
+        return "yes"
+    if SECRET_NAME.search(name):
+        return "no"
+    if name.split(".")[0] in HIDDEN_TEXT or HIDDEN_MEDIA.search(value):
+        return "no"
+    return "blob" if value.strip()[:1] in "{[" else "yes"
+
+
+def shown(value):
+    """A value as the tool prints it: hidden parts folded, everything else as it is."""
+    if isinstance(value, str) and value.strip()[:1] in "{[":
+        try:
+            return json.dumps(folded(json.loads(value)), ensure_ascii=False)
+        except ValueError:
+            pass
+    return json.dumps(value, ensure_ascii=False)
+
+
+def folded(part):
+    if isinstance(part, dict):
+        return {key: ("<hidden>" if visible(key, value) == "no" else folded(value)) for key, value in part.items()}
+    if isinstance(part, list):
+        return [folded(item) for item in part]
+    return part
+
 
 class Refused(Exception):
     """A message of this tool's own, safe to print."""
@@ -155,7 +193,7 @@ def title_of(catalogue, node):
     if title is None:
         return ""
     own = catalogue.info.get(node.get("type"), {}).get("display_name")
-    return title if title == own or title in catalogue.shipped_titles else "<your title>"
+    return title if title == own or title in catalogue.shipped_titles else str(title)
 
 
 def socket_name(catalogue, node, direction, index):
@@ -249,14 +287,15 @@ def show(catalogue, data):
         mapped = catalogue.mapped(node)
         if mapped is not None:
             for name, kind, options, value in mapped:
-                print(f"    {name} = {json.dumps(value) if safe_value(name, kind, options, value) else masked(value)}")
+                print(f"    {name} = {shown(value) if visible(name, value) != 'no' else masked(value)}")
             added = [name for name, _, _ in catalogue.widgets(node.get("type"))[len(mapped):]]
             if added:
                 print(f"    not saved yet: {', '.join(added)}")
         elif node.get("widgets_values"):
             values = node["widgets_values"]
             values = values.values() if isinstance(values, dict) else values
-            print("    unmatched values:", [value if isinstance(value, (bool, int, float)) else "<hidden>" for value in values])
+            print("    unmatched values:", [value if isinstance(value, (bool, int, float)) or visible(f"#{index}", value) != "no" else "<hidden>"
+                                            for index, value in enumerate(values)])
     for link in data.get("links", []):
         source, target = (next((node for node in data["nodes"] if node["id"] == link[index]), None) for index in (1, 3))
         if source and target:
@@ -1121,82 +1160,110 @@ def copy_layout(target, like):
     return matched
 
 
-# ---- templates ----
+# ---- repair ----
 
-def blank_value(name, kind, options, value, shipped):
-    """The value if it is safe, else what the shipped template being replaced had, else an empty choice."""
-    if safe_value(name, kind, options, value):
-        return value
-    if name in shipped:
-        return shipped[name]
-    if kind == "COMBO":
-        default = options.get("default")
-        if isinstance(default, str) and not FILE_NAME.search(default):
-            return default
-        # model and media picks become the placeholder the shipped templates use
-        return f"<SELECT_{name.upper()}>"
-    default = options.get("default", "")
-    return default if isinstance(default, str) else ""
+def socket_shape(catalogue, kind):
+    """The inputs and outputs a node draws, in order: [(name, type)]."""
+    def stype(entry):
+        first = entry[0]
+        return "COMBO" if isinstance(first, list) else str(first)
+    ins = [(name, stype(entry)) for name, entry in catalogue.inputs(kind)]
+    spec = catalogue.info.get(kind, {})
+    outs = list(spec.get("output") or [])
+    names = list(spec.get("output_name") or outs)
+    return ins, [(str(name), str(outs[i]) if i < len(outs) else "") for i, name in enumerate(names)]
 
 
-def blank_template(catalogue, data, base=None):
-    """A copy built only from what is known to be safe: layout, wiring, numbers, switches and technical settings.
+def fits(link_type, socket_type):
+    return link_type in ("", "*") or socket_type in ("", "*") or link_type == socket_type
 
-    base is a template shipped with the pack; its public texts and file placeholders fill the matching blanks."""
-    earlier = keyed(base) if base else {}
-    matching = {node["id"]: earlier[key] for key, node in keyed(data).items() if key in earlier}
-    if data.get("definitions", {}).get("subgraphs"):
-        raise Refused("Workflows with subgraphs cannot be made into templates yet.")
-    nodes = []
+
+def repaired_values(catalogue, node, notes):
+    """widgets_values as the node's own definition orders them, every value taken by name."""
+    widgets = catalogue.widgets(node.get("type"))
+    named = node.get("widgets_values_named")
+    values = dict(named) if isinstance(named, dict) else {}
+    pos = node.get("widgets_values") or []
+    if not isinstance(pos, list):
+        return node.get("widgets_values")
+    # the control-after-generate choice is saved but not named; it sat right after the seed
+    old = list(values)
+    for anchor in ("seed", "noise_seed"):
+        if anchor in old:
+            old.insert(old.index(anchor) + 1, "control_after_generate")
+            break
+    if len(old) == len(pos):
+        was = dict(zip(old, pos))
+        slipped = [name for name in values if name in was and json.dumps(was[name], sort_keys=True) != json.dumps(values[name], sort_keys=True)]
+        if slipped:
+            notes.append(f"{node.get('type')} #{node['id']}: named and saved values disagree on {', '.join(slipped[:4])}; the named ones won")
+        for name, value in was.items():
+            values.setdefault(name, value)
+    elif named is not None and pos:
+        notes.append(f"{node.get('type')} #{node['id']}: {len(pos)} saved values for {len(old)} known widgets; taken by name only")
+    return [values.get(name, catalogue.default(kind, options)) for name, kind, options in widgets]
+
+
+def repair(catalogue, data):
+    """Put sockets, links and widget values back where the node's own definition says they belong.
+
+    Link ends are found by socket name and type, never by their place in the file, because a reordered
+    array silently moves every link to its neighbour. What cannot be settled is reported, not guessed."""
+    notes = []
+    shape = {node["id"]: socket_shape(catalogue, node.get("type")) for node in data["nodes"] if node.get("type") in catalogue.info}
     for node in data["nodes"]:
-        kind = node.get("type")
-        if kind not in catalogue.info and kind not in ("Note", "MarkdownNote", "Reroute"):
-            raise Refused(f"No definition for node {node['id']} ({node_type(node)}), so it cannot be blanked safely.")
-        spec = catalogue.info.get(kind, {})
-        clean = {key: copy.deepcopy(node[key]) for key in ("id", "type", "pos", "size", "order", "mode") if key in node}
-        clean["flags"] = {key: bool(value) for key, value in node.get("flags", {}).items() if key in ("collapsed", "pinned")}
-        for key in ("color", "bgcolor"):
-            if re.fullmatch(r"#[0-9a-fA-F]{3,8}", str(node.get(key, ""))):
-                clean[key] = node[key]
-        title = title_of(catalogue, node)
-        before = matching.get(node["id"], {})
-        if title in ("", "<your title>"):
-            title = before.get("title") or spec.get("display_name", kind)
-        clean["title"] = title
-        properties = {"Node name for S&R": kind}
-        role = node.get("properties", {}).get("samuraiforge_role")
-        if isinstance(role, str) and re.fullmatch(r"[a-z0-9_-]{1,60}", role):
-            properties["samuraiforge_role"] = role
-        clean["properties"] = properties
-        for direction, fields in (("inputs", ("type", "link", "shape")), ("outputs", ("type", "links", "slot_index", "shape"))):
-            entries = []
-            for index, entry in enumerate(node.get(direction, [])):
-                name = socket_name(catalogue, node, direction, index)
-                if name.startswith("#"):
-                    if kind != "Reroute":
-                        raise Refused(f"Node {node['id']} has a socket its definition does not name.")
-                    name = ""
-                socket = {"name": name, **{key: copy.deepcopy(entry[key]) for key in fields if key in entry}}
-                if "widget" in entry:
-                    socket["widget"] = {"name": name}
-                entries.append(socket)
-            if direction in node:
-                clean[direction] = entries
-        if kind in ("Note", "MarkdownNote"):
-            clean["widgets_values"] = [""]
-        elif node.get("widgets_values"):
-            mapped = catalogue.mapped(node)
-            if mapped is None:
-                raise Refused(f"Node {node['id']} ({node_type(node)}): saved values do not match its definition.")
-            shipped = {item[0]: item[3] for item in (catalogue.mapped(before) or [])} if before else {}
-            clean["widgets_values"] = [blank_value(*item, shipped) for item in mapped]
-        nodes.append(clean)
-    groups = [{"title": group.get("title") if group.get("title") in catalogue.shipped_titles else f"Group {number}",
-               **{key: group[key] for key in ("bounding", "color", "font_size") if key in group}, "flags": {}}
-              for number, group in enumerate(data.get("groups", []), 1)]
-    links = [link[:5] + [link[5] if re.fullmatch(r"[\w*,]+", str(link[5])) else "*"] for link in data.get("links", [])]
-    return {"last_node_id": data.get("last_node_id", 0), "last_link_id": data.get("last_link_id", 0), "nodes": nodes, "links": links,
-            "groups": groups, "config": {}, "extra": {}, "version": data.get("version", 0.4)}
+        if node.get("type") not in catalogue.info:
+            notes.append(f"#{node['id']} {node_type(node)}: no definition here, left as it is")
+    claims = {}
+    for node in data["nodes"]:
+        for entry in node.get("inputs") or []:
+            if entry.get("link") is not None:
+                claims.setdefault(entry["link"], []).append((node["id"], str(entry.get("name"))))
+
+    fixed, gone = {}, []
+    for link in list(data.get("links") or []):
+        lid, onode, oslot, tnode, tslot, ltype = link[:6]
+        tins, _ = shape.get(tnode, ([], []))
+        _, outs = shape.get(onode, ([], []))
+        candidates = [name for name, t in tins if fits(ltype, t)]
+        claimed = [name for nid, name in claims.get(lid, []) if nid == tnode]
+        target = next((name for name in claimed if name in candidates), None)
+        if target is None and len(candidates) == 1:
+            target = candidates[0]
+        if target is None:
+            guess = outs[oslot][0] if oslot < len(outs) else None
+            target = next((name for name in candidates if name == guess), None)
+        if target is None:
+            taken = {name for other, _, _, node_id, name, _ in fixed.values() if node_id == tnode}
+            target = next((name for name in candidates if name not in taken), None)
+        origin = outs[oslot][0] if oslot < len(outs) and fits(ltype, outs[oslot][1]) else None
+        if origin is None:
+            same = [name for name, t in outs if fits(ltype, t)]
+            origin = target if target in same else (same[0] if len(same) == 1 else None)
+        if target is None or origin is None:
+            gone.append(f"link {lid} (a {ltype} line) had no certain socket to land on and was dropped")
+            continue
+        fixed[lid] = (onode, origin, tnode, target, ltype)
+
+    for node in data["nodes"]:
+        ins, outs = shape.get(node["id"], (None, None))
+        if ins is None:
+            continue
+        to_input = {}
+        to_output = {}
+        for lid, (onode, origin, tnode, target, ltype) in fixed.items():
+            if tnode == node["id"]:
+                to_input[target] = lid
+            if onode == node["id"]:
+                to_output.setdefault(origin, []).append(lid)
+        node["inputs"] = [{"name": name, "type": kind, "link": to_input.get(name)} for name, kind in ins]
+        node["outputs"] = [{"name": name, "type": kind, "links": to_output.get(name, [])} for name, kind in outs]
+        node["widgets_values"] = repaired_values(catalogue, node, notes)
+
+    data["links"] = [[lid, onode, dict((name, i) for i, (name, _) in enumerate(shape[onode][1]))[origin],
+                      tnode, dict((name, i) for i, (name, _) in enumerate(shape[tnode][0]))[target], ltype]
+                     for lid, (onode, origin, tnode, target, ltype) in sorted(fixed.items())]
+    return notes + gone
 
 
 def load_catalogue(args):
@@ -1243,15 +1310,8 @@ def run(args):
         catalogue = load_catalogue(args)
         if args.command == "show":
             return show(catalogue, data)
-        if args.command == "template":
-            if not args.out:
-                raise Refused("template needs an output file.")
-            if Path(args.out).exists() and not args.force:
-                raise Refused("The output file exists. Pass --force to replace it.")
-            out = Path(args.out).resolve()
-            base = checked(read(out)) if out.is_file() and TEMPLATES in out.parents else None
-            write(out, blank_template(catalogue, data, base))
-            return print(f"Blank template written to {args.out}")
+        if args.command == "repair":
+            print("\n".join(repair(catalogue, data)) or "Sockets, links and values already agree with the definitions.")
         if args.command == "guide":
             add_guide(catalogue, data)
             print("How-to note written.")
@@ -1274,7 +1334,7 @@ def run(args):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=["list", "find", "show", "upgrade", "apply", "tidy", "layout", "template", "restore", "widen", "slots", "guide", "director"])
+    parser.add_argument("command", choices=["list", "find", "show", "repair", "upgrade", "apply", "tidy", "layout", "restore", "widen", "slots", "guide", "director"])
     parser.add_argument("ref", nargs="?")
     parser.add_argument("out", nargs="?", help="plan file for apply, output file for template")
     parser.add_argument("--like")

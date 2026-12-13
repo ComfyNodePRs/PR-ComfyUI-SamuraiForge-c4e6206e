@@ -101,9 +101,7 @@ descriptions, SAM3 focus, masks), References Manager, Video Cleanup, Frame Inter
 Metadata, LoRA Stack / Single LoRA, Lorebook (experimental), Save Image, and the sidebar browsers
 for input/output files, templates and saved prompts.
 
-**Legacy 1.30 nodes** — the original all-in-one set (Loader, Sampler, Text Encode, H3 Endless Video,
-and so on) stays registered and labelled `Samurai Forge Legacy · …`. It is frozen: same behaviour,
-same inputs. New work should use the V2 nodes.
+**Legacy 1.30 nodes** — removed from the registration; nothing is labelled `Samurai Forge Legacy` any more.
 
 A complete node-by-node reference with every input and output is in **[docs/NODES.md](docs/NODES.md)**.
 Registry version statuses, why a release gets flagged, and the `tools/registry.py` helper are in
@@ -148,11 +146,7 @@ The pack was previously published as PromptForge. Node ids changed from `PROMPTF
 working. Everything you see — display names, node menu, categories, routes, data folders — is
 Samurai Forge.
 
-**Old workflows keep working.** The old `PROMPTFORGE_*` class keys are registered as aliases of the
-same nodes, so a graph saved before the rename loads and runs unchanged; the node menu shows both
-names until you rebuild a graph. Pipe type strings are `SAMURAI_*` now as well; links saved with the
-old `PROMPTFORGE_*` pipe types still execute (values travel by slot), and reconnecting or rebuilding
-a node refreshes them. New graphs use the `SAMURAI_*` node ids throughout.
+**Old workflows.** The old `PROMPTFORGE_*` node ids are gone: a graph saved with them shows missing nodes. Open a current template and save it under your own name instead.
 
 ## Troubleshooting
 

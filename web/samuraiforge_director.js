@@ -29,7 +29,7 @@ const SECTIONS = [
   { group: "Video", title: "Sampling", fields: fields("sampling", ...SAMPLING) },
   { group: "Video", title: "Second pass", fields: fields("upscale", "enabled", "mode", "percent", "megapixels", "upscale_model") },
   { group: "Video", title: "Speedup", fields: fields("speedup", "sol_attention", "sol_when", "sol_tau", "sol_start_percent", "sol_end_percent", "sol_extra_tokens", "attention_backend", "keep_models_for_first_pass") },
-  { group: "Video", title: "Live preview", fields: fields("preview", "enabled", "override_default_preview", "max_resolution", "preview_frames", "preview_fps", "preview_quality") },
+  { group: "Video", title: "Live preview", fields: fields("preview", "enabled", "override_default_preview", "tiny_vae", "max_resolution", "preview_frames", "preview_fps", "preview_quality") },
   { group: "Join", title: "Parts join", fields: fields("continuity", "mode", "carried_frames", "transition", "overlap_frames", "match_levels", "anchor_color", "memory_frames") },
   { group: "Writer", title: "Writer", presets: true,
     fields: fields("writer", "writer_preset", "style_prefix", "max_tokens", "length_words", "temperature", "top_p", "top_k", "min_p",
@@ -790,7 +790,8 @@ function director(node) {
       blank.style.display = !watching && !shown && !moving ? "" : "none";
       caption.style.display = watching ? "none" : "";
     }
-    if (!previewing || state.previewPane === "current") {
+    if (state.previewPane === "current") {
+      blank.style.display = previewing ? "none" : "";
       blank.style.textAlign = "center";
       blank.textContent = "No frames yet";
     }
@@ -1521,8 +1522,7 @@ app.registerExtension({
   setup() {
     // a finished, failed or stopped run leaves no preview behind: the pane is emptied
     const clearFrame = () => {
-      if (liveImage.src) { liveImage.dataset.live = ""; liveImage.removeAttribute("src"); liveImage.style.display = "none"; }
-      liveImage.dataset.stamp = "";
+      for (const entry of directors) entry.node.samuraiforgeDirector?.clearLive?.();
       resetLiveStore();
       // the preview encoder finishes its last job after the run reports success
       setTimeout(resetLiveStore, 1500);

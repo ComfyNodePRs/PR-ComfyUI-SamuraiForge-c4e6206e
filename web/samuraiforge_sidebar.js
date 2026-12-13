@@ -956,7 +956,7 @@ function mount(host) {
 }
 
 function rail() {
-  const control = el("button", { ...BUTTON, position: "fixed", left: "8px", bottom: "80px", zIndex: 9998, writingMode: "vertical-rl", padding: "10px 6px", letterSpacing: "1px" }, { textContent: "Prompt Forge", type: "button", title: "Prompt Forge" });
+  const control = el("button", { ...BUTTON, position: "fixed", left: "8px", bottom: "80px", zIndex: 9998, writingMode: "vertical-rl", padding: "10px 6px", letterSpacing: "1px" }, { textContent: "Samurai Forge", type: "button", title: "Samurai Forge" });
   const drawer = el("div", { position: "fixed", top: "0", right: "0", bottom: "0", width: "min(460px, 94vw)", zIndex: 9999, display: "none", borderLeft: "1px solid var(--border-color, #444)", boxShadow: "-8px 0 24px rgba(0,0,0,.45)" });
   control.addEventListener("click", () => { const visible = drawer.style.display !== "none"; drawer.style.display = visible ? "none" : "block"; if (!visible) mount(drawer); });
   document.body.append(control, drawer);
@@ -968,9 +968,9 @@ function register() {
   const tab = {
     id: TAB_ID,
     icon: "pi pi-folder-open",
-    title: "Prompt Forge",
+    title: "Samurai Forge",
     tooltip: "Outputs, inputs and workflow templates",
-    label: "Prompt Forge",
+    label: "Samurai Forge",
     type: "custom",
     render: mount,
     destroy: () => { dropHover(); panel?.remove(); },
