@@ -66,6 +66,7 @@ const LABELS = {
   "writer.writer_preset": "template", "writer.length_words": "longest (words)",
   "continuity.carried_frames": "replayed frames", "continuity.memory_frames": "also remember", "performance.use_slg": "skip layer guidance",
   "run.max_parts": "parts per run (0 all)", "speedup.sol_attention": "sol attention",
+  "writer.llm_backend": "use API writer (off = local model)",
 };
 // settings that mean nothing with the others as they are
 const SHOWN = {
