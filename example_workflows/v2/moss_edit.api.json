@@ -24,7 +24,7 @@
     "inputs": {
       "loras": "{\"filter\":\"all\",\"items\":[{\"name\":\"MOSS Image/tool/moss_image_edit_lora_rank_64_bf16.safetensors\",\"enabled\":true,\"model_strength\":1,\"clip_strength\":null,\"part\":\"all\",\"layers\":\"all\",\"rank\":0,\"random\":false,\"min\":0.6,\"max\":1}]}",
       "layer_controls": "auto",
-      "seed": 437602051,
+      "seed": 3144408613,
       "skip_mismatched": true,
       "balance": false,
       "balance_floor": 0,
@@ -97,7 +97,7 @@
   "11": {
     "inputs": {
       "writer_preset": "auto",
-      "seed": 3669861255,
+      "seed": 100537259,
       "max_tokens": 4096,
       "style_prefix": "",
       "temperature": 0.6,
@@ -131,8 +131,8 @@
       "Save API profile": null,
       "Delete API profile": null,
       "API key from .env": null,
-      "Connect and load models": null,
       "Auto LoRAs\u2026": null,
+      "Connect and load models": null,
       "saved writer preset": "Distill Heretic 3.8 \u00b7 daily (thinks)",
       "Save writer preset": null,
       "Delete writer preset": null,
@@ -182,7 +182,7 @@
   },
   "14": {
     "inputs": {
-      "seed": 4829913317376608000,
+      "seed": 5164242981970788000,
       "steps": 25,
       "cfg": 2.5,
       "sampler_name": "er_sde",
@@ -320,7 +320,7 @@
     "_meta": {
       "title": "Samurai Forge V2 \u00b7 Image \u00b7 Image References",
       "cnr_id": "ComfyUI-PromptForge",
-      "ver": "43cd6a3011c126f4af80f6547d02cf46706c8a1f"
+      "ver": "0914f7f4e9391041a9f296f7e2dfacb58bc3194c"
     }
   },
   "29": {
@@ -337,7 +337,7 @@
     "_meta": {
       "title": "Samurai Forge V2 \u00b7 Prompts \u00b7 Writer Reference",
       "cnr_id": "ComfyUI-PromptForge",
-      "ver": "43cd6a3011c126f4af80f6547d02cf46706c8a1f"
+      "ver": "0914f7f4e9391041a9f296f7e2dfacb58bc3194c"
     }
   }
 }

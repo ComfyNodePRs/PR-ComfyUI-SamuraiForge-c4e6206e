@@ -171,7 +171,7 @@
         "Node name for S&R": "SAMURAI_V2_LORA_STACK",
         "samuraiforge_role": "loras",
         "samuraiforge_v2_widget_values": {
-          "loras": "{\"filter\":\"all\",\"items\":[{\"name\":\"Krea 2/tool/krea2_identity_edit_v2.safetensors\",\"enabled\":true,\"model_strength\":1,\"clip_strength\":null,\"part\":\"all\",\"layers\":\"all\",\"rank\":0,\"random\":false,\"min\":0.6,\"max\":1},{\"name\":\"Krea 2/tool/krea2_general_edit_v2.safetensors\",\"enabled\":true,\"model_strength\":1,\"clip_strength\":null,\"part\":\"all\",\"layers\":\"all\",\"rank\":0,\"random\":false,\"min\":0.6,\"max\":1}]}",
+          "loras": "{\"filter\":\"all\",\"items\":[]}",
           "layer_controls": "auto",
           "seed": 0,
           "skip_mismatched": true,
@@ -180,7 +180,7 @@
         }
       },
       "widgets_values": [
-        "{\"filter\":\"all\",\"items\":[{\"name\":\"Krea 2/tool/krea2_identity_edit_v2.safetensors\",\"enabled\":true,\"model_strength\":1,\"clip_strength\":null,\"part\":\"all\",\"layers\":\"all\",\"rank\":0,\"random\":false,\"min\":0.6,\"max\":1},{\"name\":\"Krea 2/tool/krea2_general_edit_v2.safetensors\",\"enabled\":true,\"model_strength\":1,\"clip_strength\":null,\"part\":\"all\",\"layers\":\"all\",\"rank\":0,\"random\":false,\"min\":0.6,\"max\":1}]}",
+        "{\"filter\":\"all\",\"items\":[]}",
         "auto",
         0,
         "fixed",
@@ -189,7 +189,7 @@
         0
       ],
       "widgets_values_named": {
-        "loras": "{\"filter\":\"all\",\"items\":[{\"name\":\"Krea 2/tool/krea2_identity_edit_v2.safetensors\",\"enabled\":true,\"model_strength\":1,\"clip_strength\":null,\"part\":\"all\",\"layers\":\"all\",\"rank\":0,\"random\":false,\"min\":0.6,\"max\":1},{\"name\":\"Krea 2/tool/krea2_general_edit_v2.safetensors\",\"enabled\":true,\"model_strength\":1,\"clip_strength\":null,\"part\":\"all\",\"layers\":\"all\",\"rank\":0,\"random\":false,\"min\":0.6,\"max\":1}]}",
+        "loras": "{\"filter\":\"all\",\"items\":[]}",
         "layer_controls": "auto",
         "seed": 0,
         "skip_mismatched": true,

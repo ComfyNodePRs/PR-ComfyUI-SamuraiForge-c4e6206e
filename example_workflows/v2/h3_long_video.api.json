@@ -15,14 +15,14 @@
     "_meta": {
       "title": "Model",
       "cnr_id": "ComfyUI-PromptForge",
-      "ver": "43cd6a3011c126f4af80f6547d02cf46706c8a1f"
+      "ver": "0914f7f4e9391041a9f296f7e2dfacb58bc3194c"
     }
   },
   "2": {
     "inputs": {
       "loras": "{\"filter\":\"all\",\"items\":[]}",
       "layer_controls": "auto",
-      "seed": 2497453662,
+      "seed": 3395221308,
       "skip_mismatched": true,
       "balance": false,
       "balance_floor": 0,
@@ -43,7 +43,7 @@
     "_meta": {
       "title": "Loras",
       "cnr_id": "ComfyUI-PromptForge",
-      "ver": "43cd6a3011c126f4af80f6547d02cf46706c8a1f"
+      "ver": "0914f7f4e9391041a9f296f7e2dfacb58bc3194c"
     }
   },
   "3": {
@@ -64,12 +64,12 @@
     "_meta": {
       "title": "Preview",
       "cnr_id": "ComfyUI-PromptForge",
-      "ver": "43cd6a3011c126f4af80f6547d02cf46706c8a1f"
+      "ver": "0914f7f4e9391041a9f296f7e2dfacb58bc3194c"
     }
   },
   "4": {
     "inputs": {
-      "seed": 16884904695209632000,
+      "seed": 16444262556596713000,
       "parts_json": "[{\"text\":\"\",\"seconds\":5},{\"text\":\"\",\"seconds\":5}]",
       "story": "",
       "settings": "{\"references\": {\"mode\": \"t2v\"}, \"continuity\": {\"mode\": \"continue\", \"anchor_color\": true}}",
@@ -85,7 +85,7 @@
     "_meta": {
       "title": "Director",
       "cnr_id": "ComfyUI-PromptForge",
-      "ver": "43cd6a3011c126f4af80f6547d02cf46706c8a1f"
+      "ver": "0914f7f4e9391041a9f296f7e2dfacb58bc3194c"
     }
   },
   "5": {
@@ -106,7 +106,7 @@
     "_meta": {
       "title": "First Pass Preview",
       "cnr_id": "ComfyUI-PromptForge",
-      "ver": "43cd6a3011c126f4af80f6547d02cf46706c8a1f"
+      "ver": "0914f7f4e9391041a9f296f7e2dfacb58bc3194c"
     }
   },
   "6": {
@@ -127,7 +127,7 @@
     "_meta": {
       "title": "Optional Rife",
       "cnr_id": "ComfyUI-PromptForge",
-      "ver": "43cd6a3011c126f4af80f6547d02cf46706c8a1f"
+      "ver": "0914f7f4e9391041a9f296f7e2dfacb58bc3194c"
     }
   },
   "7": {
@@ -150,7 +150,7 @@
     "_meta": {
       "title": "Optional Cleanup",
       "cnr_id": "ComfyUI-PromptForge",
-      "ver": "43cd6a3011c126f4af80f6547d02cf46706c8a1f"
+      "ver": "0914f7f4e9391041a9f296f7e2dfacb58bc3194c"
     }
   },
   "8": {
@@ -186,7 +186,7 @@
     "_meta": {
       "title": "Save Video",
       "cnr_id": "ComfyUI-PromptForge",
-      "ver": "43cd6a3011c126f4af80f6547d02cf46706c8a1f"
+      "ver": "0914f7f4e9391041a9f296f7e2dfacb58bc3194c"
     }
   },
   "9": {
@@ -203,7 +203,7 @@
     "_meta": {
       "title": "Presets",
       "cnr_id": "ComfyUI-PromptForge",
-      "ver": "43cd6a3011c126f4af80f6547d02cf46706c8a1f"
+      "ver": "0914f7f4e9391041a9f296f7e2dfacb58bc3194c"
     }
   },
   "10": {
@@ -217,12 +217,12 @@
     "_meta": {
       "title": "Run Inspect",
       "cnr_id": "ComfyUI-PromptForge",
-      "ver": "43cd6a3011c126f4af80f6547d02cf46706c8a1f"
+      "ver": "0914f7f4e9391041a9f296f7e2dfacb58bc3194c"
     }
   },
   "13": {
     "inputs": {
-      "seed": 11707959184258122000,
+      "seed": 13545139222107130000,
       "steps": 8,
       "cfg": 1,
       "sampler_name": "euler",
@@ -243,7 +243,7 @@
     "_meta": {
       "title": "Sampling",
       "cnr_id": "ComfyUI-PromptForge",
-      "ver": "43cd6a3011c126f4af80f6547d02cf46706c8a1f"
+      "ver": "0914f7f4e9391041a9f296f7e2dfacb58bc3194c"
     }
   },
   "14": {
@@ -262,7 +262,7 @@
     "_meta": {
       "title": "Second pass",
       "cnr_id": "ComfyUI-PromptForge",
-      "ver": "43cd6a3011c126f4af80f6547d02cf46706c8a1f"
+      "ver": "0914f7f4e9391041a9f296f7e2dfacb58bc3194c"
     }
   },
   "15": {
@@ -284,7 +284,7 @@
     "_meta": {
       "title": "Performance",
       "cnr_id": "ComfyUI-PromptForge",
-      "ver": "43cd6a3011c126f4af80f6547d02cf46706c8a1f"
+      "ver": "0914f7f4e9391041a9f296f7e2dfacb58bc3194c"
     }
   },
   "16": {
@@ -307,7 +307,7 @@
     "_meta": {
       "title": "Speed up",
       "cnr_id": "ComfyUI-PromptForge",
-      "ver": "43cd6a3011c126f4af80f6547d02cf46706c8a1f"
+      "ver": "0914f7f4e9391041a9f296f7e2dfacb58bc3194c"
     }
   }
 }
