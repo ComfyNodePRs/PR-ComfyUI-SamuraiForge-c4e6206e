@@ -141,7 +141,7 @@ class PreviewOverrideWrapper:
             payload = {"node": self.node_id, "label": self.label, "step": step + 1, "total": total, "fps": self.fps, "w": frames.shape[2], "h": frames.shape[1]}
 
             def send():
-                from . import live
+                from .v2 import live
                 try:
                     live.set_frames(frames, self.fps, self.quality)
                 except Exception as error:
