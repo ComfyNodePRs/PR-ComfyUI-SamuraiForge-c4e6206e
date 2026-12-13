@@ -792,6 +792,12 @@ def _writer_context(pipe, h3):
 
 def _write(encoder, service, config, system, text, images, video, seed, max_tokens, temperature, thinking=False,
            top_p=.9, top_k=30, repetition_penalty=1.05, presence_penalty=.5, thinking_tokens=0, converse=None, min_p=.04, family=""):
+    # nothing chosen: a local GGUF is the default, never a catalog repository that would download
+    if not config.get("source") or (config.get("gguf_model") in (None, "", "auto") and config.get("safetensors_model") in (None, "", "auto")):
+        local = [path for path in service._scanned_ggufs() if path]
+        preferred = next((path for path in local if "distill" in path.lower()), local[0] if local else "")
+        if preferred:
+            config = {**config, "source": "GGUF", "local_model_path": preferred, "gguf_model": preferred, "safetensors_model": "auto"}
     source = config.get("source", "safetensors")
     model_name = config.get("gguf_model", "auto") if source == "GGUF" else config.get("safetensors_model", "auto")
     # a resident video model starves the writer: the 9 GB encoder then streams from RAM at single-digit tok/s;

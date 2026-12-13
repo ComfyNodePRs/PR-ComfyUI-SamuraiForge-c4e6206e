@@ -1138,9 +1138,8 @@ def _bare_option(option):
 def _resolve_model_entry(option):
     """Map a friendly model option to a runtime descriptor; the '[LOCAL ...] ' prefix is stripped first."""
     if not option or option == "auto":
-        ent = HERETIC_MODELS[0] if HERETIC_MODELS else {}
-        first = HERETIC_MODEL_ENTRIES[0] if HERETIC_MODEL_ENTRIES else {}
-        return {"kind": "hf", "key": (ent or {}).get("key") or "heretic_qwen35_9b", "params_b": (ent or {}).get("params_b") or 9, "repo_id": (ent or {}).get("repo_id"), "local_path": _entry_local_path(first) if first else ""}
+        # never fall back to a remote repository: a writer needs a model the user picked or a local file
+        return None
     label = _bare_option(option)
     for e in HERETIC_MODEL_ENTRIES:
         if e["option"] == label:
@@ -2640,8 +2639,14 @@ class SAMURAI_PromptEnhancer:
             eff_local = str(model_name)
         if eff_local and str(eff_local).lower().endswith(".gguf"):
             gguf_path = Path(str(eff_local))
+        if gguf_path is None and str(model_name).lower() in ("", "auto"):
+            # nothing chosen: use a GGUF that is already on disk, never a repository
+            local = [path for path in _scanned_ggufs() if path]
+            preferred = next((path for path in local if "distill" in path.lower()), local[0] if local else "")
+            if preferred:
+                gguf_path = Path(preferred)
         if gguf_path is None:
-            resolved = _resolve_model_entry(model_name) if (model_name and model_name != "auto") else _resolve_model_entry("auto")
+            resolved = _resolve_model_entry(model_name) if (model_name and model_name != "auto") else None
             if resolved is None:
                 raise ValueError(f"[Samurai Forge] GGUF model '{model_name}' is not in the catalog and was not found in the model folders on this machine.")
             entry = resolved.get("entry") if resolved.get("kind") == "gguf" else None
@@ -3085,6 +3090,8 @@ class SAMURAI_PromptEnhancer:
                 device_map = getattr(model, "hf_device_map", None) or {}
                 if any(str(device) in ("cpu", "disk") for device in device_map.values()):
                     print("[Samurai Forge] model is partly on CPU/disk; generation will be slower (use q4 or a smaller model).")
+                if not src or src == "auto":
+                    raise ValueError("[Samurai Forge] Pick a writer model on the writer node or install a local GGUF; nothing is downloaded automatically.")
                 processor = AutoProcessor.from_pretrained(src)
                 tokenizer = AutoTokenizer.from_pretrained(src)
                 conversation = []
