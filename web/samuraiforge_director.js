@@ -790,7 +790,10 @@ function director(node) {
       blank.style.display = !watching && !shown && !moving ? "" : "none";
       caption.style.display = watching ? "none" : "";
     }
-    if (!previewing || state.previewPane === "current") blank.textContent = "Nothing is pinned here: this moment comes from the prompt.";
+    if (!previewing || state.previewPane === "current") {
+      blank.style.textAlign = "center";
+      blank.textContent = "No frames yet";
+    }
     if (shown) {
       const url = viewUrl(shown.file);
       if (still.dataset.url !== url) { still.dataset.url = url; still.src = url; }
@@ -1318,8 +1321,12 @@ function director(node) {
   const page = element("div", "flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:0 8px 8px");
   inspector.append(tabs, page);
   function drawInspector(model) {
-    tabs.replaceChildren(...[["inspect", "Selected"], ["video", "Story and sound"], ["preview", "Preview settings"], ["settings", "Settings"], ["info", "Prompts & plan"]].map(([id, label]) =>
+    const allTabs = [["inspect", "Selected"], ["video", "Story and sound"], ["preview", "Preview settings"], ["settings", "Settings"], ["info", "Prompts & plan"]];
+    // preview and writer settings belong to the dedicated Settings view only
+    const shownTabs = state.centre === "settings" ? allTabs : allTabs.filter(([id]) => id !== "preview" && id !== "settings");
+    tabs.replaceChildren(...shownTabs.map(([id, label]) =>
       button(label, "", () => { state.tab = id; typing = ""; refresh(); }, BUTTON + (state.tab === id ? ON : ""))));
+    if (!shownTabs.some(([id]) => id === state.tab)) state.tab = "inspect";
     const kept = page.dataset.shows;
     const selected = state.selected;
     const shows = state.tab + JSON.stringify(selected);

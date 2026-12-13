@@ -70,8 +70,9 @@ class H3Decoder:
         out = []
         for index in indices:
             with torch.no_grad():
-                frame = self.model.decode(video[:, :, index:index + 1].to(device=self.device, dtype=self.dtype))[0, 0]
-            out.append(frame.clamp(0, 1).float().cpu().movedim(0, -1))
+                # decode returns [B, 3, T, H, W]; the frame is the channels, not the batch
+                frame = self.model.decode(video[:, :, index:index + 1].to(device=self.device, dtype=self.dtype))[0]
+            out.append(frame.clamp(0, 1).float().cpu().movedim(0, -1)[0])
         return torch.stack(out)
 
 
